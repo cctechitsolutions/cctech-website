@@ -30,30 +30,30 @@ const CCData = {
   categoryImages: {
     "Laptops": makeSvgImage("Laptops", "#0d4a6b", "#3f51b5"),
     "Desktops": makeSvgImage("Desktops", "#1e88e5", "#283593"),
-    "Laptops & Desktops": localCatalogImage("aarna-cpu.png"),
-    "Laptop Accessories": localCatalogImage("vikash-laptop-accessory.jpg"),
-    "Storage & Memory": localCatalogImage("storage-drive.jpg"),
-    "CCTV Sales, Installation & Service": makeSvgImage("CCTV Security", "#ef6c00", "#fdd835"),
-    "UPS Sales, Installation & Service": makeSvgImage("UPS Power", "#f9a825", "#f57f17"),
-    "Workstations": makeSvgImage("Workstations", "#5e35b1", "#3949ab"),
-    "Servers": makeSvgImage("Servers", "#00897b", "#00695c"),
-    "Raspberry Pi & Accessories": localCatalogImage("silverline-category.png"),
-    "CCTV & Security": makeSvgImage("Security", "#f4511e", "#fb8c00"),
-    "UPS & Power Backup": makeSvgImage("UPS", "#f9a825", "#f57f17"),
-    "Electronics & Embedded": makeSvgImage("Embedded", "#6d4c41", "#4e342e"),
-    "Accessories & Spare Parts": makeSvgImage("Accessories", "#7b1fa2", "#6a1b9a"),
+    "Laptops & Desktops": "images/categories/laptops-desktops/laptop.jpg",
+    "Laptop Accessories": "images/categories/laptop-accessories/laptop-fan.jpg",
+    "Storage & Memory": "images/categories/storage-memory/storage-upgrade.webp",
+    "CCTV Sales, Installation & Service": "images/categories/cctv-security/security-camera.webp",
+    "UPS Sales, Installation & Service": "images/categories/ups-power/ups-battery.jpeg",
+    "Workstations": "images/categories/workstations/workstation.webp",
+    "Servers": "images/categories/servers/server-rack.webp",
+    "Raspberry Pi & Accessories": "images/categories/raspberry-pi/raspberry-pi.webp",
+    "CCTV & Security": "images/categories/cctv-security/security-camera.webp",
+    "UPS & Power Backup": "images/categories/ups-power/ups-battery.jpeg",
+    "Electronics & Embedded": "images/categories/raspberry-pi/raspberry-pi.webp",
+    "Accessories & Spare Parts": "images/categories/laptop-accessories/laptop-fan.jpg",
     "default": makeSvgImage("Products", "#0d4a6b", "#ff9800")
   },
 
   categories: [
-    { id: 1, name: "Laptops & Desktops", image: "images/sales/Dell Laptop.jpg", description: "New branded laptops, desktops, assembled PCs, gaming systems and peripherals" },
-    { id: 2, name: "Workstations", image: makeSvgImage("Workstations", "#5e35b1", "#3949ab"), description: "High-performance workstations and business desktops" },
-    { id: 3, name: "Servers", image: "images/sales/Server1.png", description: "Server rentals, sales and hire solutions" },
-    { id: 4, name: "Laptop Accessories", image: localCatalogImage("vikash-laptop-accessory.jpg"), description: "Laptop parts, cooling fans, keyboards, batteries, body panels, touchpads and adapters" },
-    { id: 5, name: "Storage & Memory", image: localCatalogImage("storage-drive.jpg"), description: "Laptop and desktop RAM, SSD, HDD and upgrade storage options" },
-    { id: 6, name: "CCTV Sales, Installation & Service", image: makeSvgImage("CCTV Security", "#ef6c00", "#fdd835"), description: "CCTV cameras, DVR/NVR, networking, installation, maintenance and AMC" },
-    { id: 7, name: "UPS Sales, Installation & Service", image: makeSvgImage("UPS Power", "#f9a825", "#f57f17"), description: "Offline, online and line-interactive UPS systems, batteries, installation and AMC" },
-    { id: 8, name: "Raspberry Pi & Accessories", image: localCatalogImage("silverline-category.png"), description: "Raspberry Pi boards, kits, displays, cameras and accessories" }
+    { id: 1, name: "Laptops & Desktops", image: "images/categories/laptops-desktops/laptop.jpg", description: "New branded laptops, desktops, assembled PCs, gaming systems and peripherals" },
+    { id: 2, name: "Workstations", image: "images/categories/workstations/workstation.webp", description: "High-performance workstations and business desktops" },
+    { id: 3, name: "Servers", image: "images/categories/servers/server-rack.webp", description: "Server rentals, sales and hire solutions" },
+    { id: 4, name: "Laptop Accessories", image: "images/categories/laptop-accessories/laptop-fan.jpg", description: "Laptop parts, cooling fans, keyboards, batteries, body panels, touchpads and adapters" },
+    { id: 5, name: "Storage & Memory", image: "images/categories/storage-memory/storage-upgrade.webp", description: "Laptop and desktop RAM, SSD, HDD and upgrade storage options" },
+    { id: 6, name: "CCTV Sales, Installation & Service", image: "images/categories/cctv-security/security-camera.webp", description: "CCTV cameras, DVR/NVR, networking, installation, maintenance and AMC" },
+    { id: 7, name: "UPS Sales, Installation & Service", image: "images/categories/ups-power/ups-battery.jpeg", description: "Offline, online and line-interactive UPS systems, batteries, installation and AMC" },
+    { id: 8, name: "Raspberry Pi & Accessories", image: "images/categories/raspberry-pi/raspberry-pi.webp", description: "Raspberry Pi boards, kits, displays, cameras and accessories" }
   ],
 
   products: [
@@ -195,12 +195,12 @@ const CCData = {
   ],
 
   services: [
-    { id: 1, name: "Laptop & PC Repair", category: "Hardware Support", price: 1499, image: makeSvgImage("Repair", "#0d4a6b", "#ff9800"), desc: "Diagnosis and repair for slow PCs, startup issues, overheating, keyboard faults, and general hardware faults." },
-    { id: 2, name: "Windows Installation & Setup", category: "OS Installation", price: 999, image: makeSvgImage("Windows", "#1565c0", "#26a69a"), desc: "Fresh OS installation, driver setup, updates, optimization and activation support for desktops or laptops." },
-    { id: 3, name: "CCTV Installation", category: "Security Solutions", price: 3499, image: makeSvgImage("CCTV", "#ef6c00", "#ffb74d"), desc: "Site survey, camera installation, cabling and setup for homes, offices, shops and warehouses." },
-    { id: 4, name: "Network & Wi-Fi Setup", category: "Networking", price: 1999, image: makeSvgImage("Network", "#1b5e20", "#4caf50"), desc: "Office Wi-Fi configuration, DNS setup, router installation and network troubleshooting for stable connectivity." },
-    { id: 5, name: "Antivirus & Performance Tune-Up", category: "Maintenance", price: 1299, image: makeSvgImage("Tune Up", "#7b1fa2", "#ba68c8"), desc: "Improve speed, remove junk files, install protection tools and boost everyday computer performance." },
-    { id: 6, name: "Embedded Boards & Electronics Service", category: "Embedded Systems", price: 2499, image: makeSvgImage("Embedded", "#5d4037", "#8d6e63"), desc: "Fixing, testing and support for embedded boards, sensors, development devices and electronics prototypes." }
+    { id: 1, name: "Laptop & PC Repair", category: "Hardware Support", price: 1499, image: "images/services/pc-repair/laptop-repair.webp", desc: "Diagnosis and repair for slow PCs, startup issues, overheating, keyboard faults, and general hardware faults." },
+    { id: 2, name: "Windows Installation & Setup", category: "OS Installation", price: 999, image: "images/services/windows-setup/computer-workstation.webp", desc: "Fresh OS installation, driver setup, updates, optimization and activation support for desktops or laptops." },
+    { id: 3, name: "CCTV Installation", category: "Security Solutions", price: 3499, image: "images/services/cctv-installation/cctv-installation.webp", desc: "Site survey, camera installation, cabling and setup for homes, offices, shops and warehouses." },
+    { id: 4, name: "Network & Wi-Fi Setup", category: "Networking", price: 1999, image: "images/services/network-wifi/server-room.webp", desc: "Office Wi-Fi configuration, DNS setup, router installation and network troubleshooting for stable connectivity." },
+    { id: 5, name: "Antivirus & Performance Tune-Up", category: "Maintenance", price: 1299, image: "images/services/maintenance/performance-maintenance.webp", desc: "Improve speed, remove junk files, install protection tools and boost everyday computer performance." },
+    { id: 6, name: "Embedded Boards & Electronics Service", category: "Embedded Systems", price: 2499, image: "images/services/embedded-electronics/raspberry-pi.webp", desc: "Fixing, testing and support for embedded boards, sensors, development devices and electronics prototypes." }
   ]
 };
 

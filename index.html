@@ -46,8 +46,8 @@
   </main>
   <footer><div class="wrap foot"><span>© <span id="year"></span> CCTech IT Solutions · Bengaluru, India</span><div class="footlinks"><a href="sales-dynamic.html">Products</a><a href="service-dynamic.html">Services</a><a href="sell-used-laptop.html">Sell a laptop</a><a href="reviews.html">Google Reviews</a><a href="contact.html">Contact</a><a href="admin.html">Catalog admin</a></div></div></footer>
   <a class="wa-float" href="https://wa.me/916364253615?text=Hi%20CCTech%20IT%20Solutions%2C%20I%20need%20help." aria-label="Chat with CCTech on WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
-  <script src="database.js?v=10.0"></script>
-  <script src="homepage-catalog.js?v=1.1"></script>
+  <script src="database.js?v=10.1"></script>
+  <script src="homepage-catalog.js?v=1.2"></script>
   <script>
     document.getElementById('year').textContent=new Date().getFullYear();
     const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
