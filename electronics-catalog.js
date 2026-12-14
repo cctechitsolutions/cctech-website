@@ -39,7 +39,7 @@
       mainCategory: electronicsCategory,
       subCategory: raspberryPiCategory,
       catalogSubCategory: type,
-      brand: rawVendor.toLowerCase() === 'silverlineindia' ? 'Raspberry Pi' : rawVendor || 'Raspberry Pi',
+      brand: /raspberry\s*pi/i.test(cleanText(product.title)) || rawVendor.toLowerCase() === 'silverlineindia' ? 'Raspberry Pi' : rawVendor || 'Raspberry Pi',
       condition: 'NEW',
       type,
       config,
