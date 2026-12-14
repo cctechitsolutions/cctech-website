@@ -26,6 +26,10 @@
     .filter-group { display: flex; align-items: center; gap: 0.5rem; }
     .filter-label { font-weight: 600; color: #555; }
     .filter-select { padding: 0.6rem 1rem; border: 2px solid #ddd; border-radius: 8px; font-size: 0.95rem; background: white; }
+    .catalog-search { max-width: 760px; margin: 0 auto 1.5rem; display: flex; gap: .6rem; }
+    .catalog-search input { flex: 1; min-width: 0; padding: .9rem 1rem; border: 2px solid #d9e2ec; border-radius: 12px; background: #fff; color: #142536; font-size: 1rem; box-shadow: 0 5px 18px #1020300d; }
+    .catalog-search input:focus { outline: 3px solid #1a9cca35; border-color: #1686ae; }
+    .catalog-search button { border: 0; border-radius: 10px; padding: 0 1rem; background: #0d4a6b; color: white; font-weight: 600; cursor: pointer; }
     
     .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
     .category-card {
@@ -184,6 +188,10 @@
 
   <div class="container">
     <div id="errorMsg"></div>
+    <form class="catalog-search" id="catalogSearchForm" role="search">
+      <input id="catalogSearch" type="search" placeholder="Search all products by name, brand, model or category" aria-label="Search all products" autocomplete="off">
+      <button type="button" id="clearCatalogSearch" aria-label="Clear product search">Clear</button>
+    </form>
     
     <!-- Category View -->
     <div id="categoryView">
@@ -241,6 +249,7 @@
     let activeSubCategory = 'ALL';
     let electronicsCatalogMode = 'unavailable';
     let electronicsCatalogRetrievedAt = '';
+    let catalogSearchQuery = '';
 
     function svgDataUri(label, bgColor, accentColor) {
       const svg = `
@@ -369,6 +378,18 @@
       return items.filter(p => hasMainCategory ? p.mainCategory === category : p.subCategory === category);
     }
 
+    function baseProducts() {
+      return catalogSearchQuery ? items : categoryProducts(activeCategory);
+    }
+
+    function productMatchesSearch(product, query) {
+      const searchable = [product.name, product.brand, product.model, product.type, product.config, product.desc,
+        product.mainCategory, product.subCategory, product.catalogSubCategory,
+        ...(product.variants || []).flatMap(variant => [variant.title, variant.sku, ...(variant.options || [])])]
+        .filter(Boolean).join(' ').toLocaleLowerCase();
+      return query.trim().toLocaleLowerCase().split(/\s+/).every(term => searchable.includes(term));
+    }
+
     function showProducts(category) {
       activeCategory = category;
       activeCondition = 'ALL';
@@ -385,6 +406,9 @@
 
     function showCategories() {
       activeCategory = null;
+      catalogSearchQuery = '';
+      const searchInput = document.getElementById('catalogSearch');
+      if (searchInput) searchInput.value = '';
       document.getElementById('supplierCatalogNote').classList.add('hidden');
       document.getElementById('categoryView').classList.remove('hidden');
       document.getElementById('productView').classList.add('hidden');
@@ -403,13 +427,13 @@
     }
 
     function populateBrandFilter() {
-      const brands = [...new Set(categoryProducts(activeCategory).map(p => p.brand).filter(Boolean))].sort();
+      const brands = [...new Set(baseProducts().map(p => p.brand).filter(Boolean))].sort();
       document.getElementById('brandFilter').innerHTML = '<option value="ALL">All Brands</option>' + 
         brands.map(brand => `<option value="${esc(brand)}">${esc(brand)}</option>`).join('');
     }
 
     function populateSubCategoryFilter() {
-      const subCategories = [...new Set(categoryProducts(activeCategory)
+      const subCategories = [...new Set(baseProducts()
         .map(p => p.mainCategory === activeCategory ? (p.catalogSubCategory || p.subCategory || p.type) : (p.catalogSubCategory || p.type))
         .filter(Boolean))].sort();
       document.getElementById('subCategoryFilter').innerHTML = '<option value="ALL">All Sub-categories</option>' +
@@ -417,7 +441,8 @@
     }
 
     function applyFilters() {
-      let filtered = categoryProducts(activeCategory);
+      let filtered = baseProducts();
+      if(catalogSearchQuery) filtered = filtered.filter(product => productMatchesSearch(product, catalogSearchQuery));
       
       if(activeCondition !== 'ALL') filtered = filtered.filter(p => p.condition === activeCondition);
       if(activeBrand !== 'ALL') filtered = filtered.filter(p => p.brand === activeBrand);
@@ -558,6 +583,26 @@
     document.getElementById('conditionFilter').addEventListener('change', function() { activeCondition = this.value; applyFilters(); });
     document.getElementById('brandFilter').addEventListener('change', function() { activeBrand = this.value; applyFilters(); });
     document.getElementById('subCategoryFilter').addEventListener('change', function() { activeSubCategory = this.value; applyFilters(); });
+    document.getElementById('catalogSearchForm').addEventListener('submit', event => event.preventDefault());
+    document.getElementById('catalogSearch').addEventListener('input', function() {
+      catalogSearchQuery = this.value.trim();
+      if(!catalogSearchQuery) { showCategories(); return; }
+      activeCategory = null;
+      activeCondition = activeBrand = activeSubCategory = 'ALL';
+      document.getElementById('categoryView').classList.add('hidden');
+      document.getElementById('productView').classList.remove('hidden');
+      document.getElementById('conditionFilter').value = 'ALL';
+      populateBrandFilter();
+      populateSubCategoryFilter();
+      updateElectronicsCatalogNote('ALL_PRODUCTS');
+      applyFilters();
+    });
+    document.getElementById('clearCatalogSearch').addEventListener('click', () => {
+      const input = document.getElementById('catalogSearch');
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+      input.focus();
+    });
 
     // Initialize when page loads
     if(document.readyState === 'loading') {
