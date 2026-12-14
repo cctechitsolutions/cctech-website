@@ -88,7 +88,7 @@
     function readCart() { try { const value=JSON.parse(localStorage.getItem('cctech_cart')||'[]'); return Array.isArray(value)?value.filter(item=>item&&Number.isFinite(Number(item.price))&&Number(item.price)>=0&&Number.isFinite(Number(item.qty))&&Number(item.qty)>0):[]; } catch { return []; } }
     const cart = readCart();
     const total = cart.reduce((sum, item) => sum + (!item.priceOnRequest && item.supplierAvailable !== false ? Number(item.price) * Number(item.qty) : 0), 0);
-    const hasUnconfirmedSupplierItems = cart.some(item => item.priceOnRequest || item.supplierAvailable === false);
+    const hasUnconfirmedItems = cart.some(item => item.priceOnRequest || item.supplierAvailable === false);
     let paymentMethod = 'upi';
     
     if(cart.length === 0) {
@@ -98,7 +98,7 @@
         const safeName = String(item.name||'Product').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const amount = item.priceOnRequest ? 'Price on request' : item.supplierAvailable === false ? `Out of stock · ₹${Number(item.price).toLocaleString()} last listed` : `₹${(Number(item.price) * Number(item.qty)).toLocaleString()}`;
         return `<div class="summary-item"><span>${safeName} ×${Number(item.qty)}</span><span>${amount}</span></div>`;
-      }).join('') + `<div class="summary-item total-row"><span>${hasUnconfirmedSupplierItems ? 'Estimated total (confirmed items)' : 'Estimated total'}</span><span>₹${total.toLocaleString()}</span></div>`;
+      }).join('') + `<div class="summary-item total-row"><span>${hasUnconfirmedItems ? 'Estimated total (confirmed items)' : 'Estimated total'}</span><span>₹${total.toLocaleString()}</span></div>`;
       document.getElementById('summary').innerHTML = `<h3>Order Summary</h3>${summaryHTML}`;
       document.getElementById('upiAmount').textContent = `₹${total.toLocaleString()}`;
     }
@@ -117,10 +117,9 @@
       cart.forEach(item => {
         const amount = item.priceOnRequest ? 'price on request' : item.supplierAvailable === false ? `listed out of stock; last listed ₹${Number(item.price).toLocaleString()}` : `₹${(Number(item.price) * Number(item.qty)).toLocaleString()}`;
         lines.push(`• ${item.name || 'Product'} ×${Number(item.qty)} = ${amount}`);
-        if(item.sourceUrl) lines.push(`  Supplier listing: ${item.sourceUrl}`);
       });
       lines.push('', `Estimated total for confirmed items: ₹${total.toLocaleString()}`);
-      if(hasUnconfirmedSupplierItems) lines.push('Items listed out of stock or without a price need confirmation before payment.');
+      if(hasUnconfirmedItems) lines.push('Items listed out of stock or without a price need confirmation before payment.');
       lines.push('', `Payment preference: ${paymentMethod === 'upi' ? 'UPI after CCTech confirms the amount' : 'Cash on Delivery (Bengaluru only)'}`);
       
       if(paymentMethod === 'cod') {

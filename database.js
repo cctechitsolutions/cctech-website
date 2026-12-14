@@ -241,7 +241,7 @@ CCData.products.forEach(product => {
   if(product.subCategory === "Laptop Accessories") {
     product.image = localCatalogImage("vikash-laptop-accessory.jpg");
   } else if(product.subCategory === "Raspberry Pi & Accessories") {
-    product.image = localCatalogImage("silverline-category.png");
+    product.image = localCatalogImage("../categories/raspberry-pi/raspberry-pi.webp");
   } else if(product.subCategory === "Laptops & Desktops") {
     product.image = product.type === "PERIPHERAL"
       ? localCatalogImage("aarna-monitor.png")

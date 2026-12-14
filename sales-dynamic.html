@@ -229,7 +229,7 @@
     <model-viewer id="productModelViewer" camera-controls touch-action="pan-y" shadow-intensity="1" auto-rotate></model-viewer>
   </dialog>
   <script src="database.js?v=10.1"></script>
-  <script src="silverline-catalog.js?v=1.0"></script>
+  <script src="electronics-catalog.js?v=1.1"></script>
   <script>
     console.log('Sales page loaded');
     console.log('CCData:', CCData);
@@ -239,8 +239,8 @@
     let activeCondition = 'ALL';
     let activeBrand = 'ALL';
     let activeSubCategory = 'ALL';
-    let silverlineCatalogMode = 'unavailable';
-    let silverlineCatalogRetrievedAt = '';
+    let electronicsCatalogMode = 'unavailable';
+    let electronicsCatalogRetrievedAt = '';
 
     function svgDataUri(label, bgColor, accentColor) {
       const svg = `
@@ -277,16 +277,16 @@
         }
         items = CCData.products;
         try {
-          if (typeof window.loadSilverlineCatalog !== 'function') throw new Error('Supplier catalog loader is unavailable');
-          const supplierCatalog = await window.loadSilverlineCatalog();
+          if (typeof window.loadElectronicsCatalog !== 'function') throw new Error('Electronics catalog loader is unavailable');
+          const catalog = await window.loadElectronicsCatalog();
           const localProducts = CCData.products.filter(product => !(product.brand === 'Raspberry Pi' && product.subCategory === 'Raspberry Pi & Accessories'));
-          items = localProducts.concat(supplierCatalog.products);
-          silverlineCatalogMode = supplierCatalog.mode || 'live';
-          silverlineCatalogRetrievedAt = supplierCatalog.retrievedAt || '';
-          console.log('Loaded', supplierCatalog.products.length, 'products from Silverline Electronics');
+          items = localProducts.concat(catalog.products);
+          electronicsCatalogMode = catalog.mode || 'live';
+          electronicsCatalogRetrievedAt = catalog.retrievedAt || '';
+          console.log('Loaded', catalog.products.length, 'electronics products');
         } catch (catalogError) {
-          silverlineCatalogMode = 'unavailable';
-          console.warn('Silverline live catalog could not be loaded; showing CCTech catalog products.', catalogError);
+          electronicsCatalogMode = 'unavailable';
+          console.warn('Electronics catalog could not be loaded; showing CCTech catalog products.', catalogError);
         }
         console.log('Loaded', items.length, 'products');
         
@@ -378,7 +378,7 @@
       document.getElementById('productView').classList.remove('hidden');
       populateBrandFilter();
       populateSubCategoryFilter();
-      updateSupplierCatalogNote(category);
+      updateElectronicsCatalogNote(category);
       applyFilters();
       window.scrollTo(0, 0);
     }
@@ -390,16 +390,16 @@
       document.getElementById('productView').classList.add('hidden');
     }
 
-    function updateSupplierCatalogNote(category) {
+    function updateElectronicsCatalogNote(category) {
       const note = document.getElementById('supplierCatalogNote');
-      const hasSupplierProducts = categoryProducts(category).some(product => product.source === 'silverline');
-      const supplierCategory = category === 'Electronics' || category === 'Raspberry Pi & Accessories';
-      note.textContent = silverlineCatalogMode === 'live'
-        ? 'Live Silverline product images, list prices, options and stock are shown here. CCTech will confirm the latest availability and final amount on WhatsApp.'
-        : silverlineCatalogMode === 'cached'
-          ? `Using a saved Silverline catalog from ${silverlineCatalogRetrievedAt ? new Date(silverlineCatalogRetrievedAt).toLocaleDateString('en-IN') : 'the last update'} because the live feed is unavailable. Confirm current price and stock with CCTech on WhatsApp.`
-        : 'Silverline’s live catalog could not load just now. The CCTech products shown here may not include the full supplier range; please ask us on WhatsApp.';
-      note.classList.toggle('hidden', !hasSupplierProducts && !(supplierCategory && !silverlineCatalogLoaded));
+      const hasCatalogProducts = categoryProducts(category).some(product => product.source === 'catalog');
+      const catalogCategory = category === 'Electronics' || category === 'Raspberry Pi & Accessories';
+      note.textContent = electronicsCatalogMode === 'live'
+        ? 'Product images, listed prices, options and stock are shown here. Contact CCTech to confirm current availability and order.'
+        : electronicsCatalogMode === 'cached'
+          ? `Showing the saved product catalog from ${electronicsCatalogRetrievedAt ? new Date(electronicsCatalogRetrievedAt).toLocaleDateString('en-IN') : 'the last update'}. Contact CCTech to confirm current price and availability.`
+          : 'The full product catalog could not load just now. Please ask CCTech about available products.';
+      note.classList.toggle('hidden', !hasCatalogProducts && !(catalogCategory && electronicsCatalogMode === 'unavailable'));
     }
 
     function populateBrandFilter() {
@@ -440,19 +440,18 @@
               <span class="tag tag-brand">${esc(p.brand)}</span>
               <span class="tag tag-sub">${esc((p.mainCategory === activeCategory ? (p.catalogSubCategory || p.subCategory || p.type) : (p.catalogSubCategory || p.type)) || 'Product')}</span>
               <span class="tag tag-condition ${p.condition==='REFURBISHED'?'refurb':''}">${esc(p.condition)}</span>
-              ${p.source === 'silverline' ? `<span class="tag supplier-stock ${p.supplierAvailable ? '' : 'unavailable'}" data-stock-for="${Number(p.id)}">${p.supplierAvailable ? 'In stock' : 'Out of stock'}</span>` : ''}
+              ${p.source === 'catalog' ? `<span class="tag supplier-stock ${p.supplierAvailable ? '' : 'unavailable'}" data-stock-for="${Number(p.id)}">${p.supplierAvailable ? 'In stock' : 'Out of stock'}</span>` : ''}
             </div>
             <h3>${esc(p.name)}</h3>
             ${p.config ? `<p><strong>Config:</strong> ${esc(p.config)}</p>` : ''}
             <p>${esc(p.desc)}</p>
-            ${p.source === 'silverline' && p.variants?.length > 1 ? `<div class="variant-picker"><label for="variant-${Number(p.id)}">Options</label><select class="variant-select" id="variant-${Number(p.id)}" data-variant-select="${Number(p.id)}">${p.variants.map((variant, index) => `<option value="${Number(variant.id)}" data-price="${Number(variant.price)}" data-available="${variant.available ? 'true' : 'false'}" ${index === 0 ? 'selected' : ''}>${esc(variant.title)} · ${variant.price > 0 ? `₹${formatRupees(variant.price)}` : 'Price on request'}${variant.available ? '' : ' · Out of stock'}</option>`).join('')}</select></div>` : ''}
-            <div class="price">${p.source === 'silverline' && Number(p.price) <= 0 ? 'Price on request' : `₹${formatRupees(p.price || 0)}`} <small data-price-type="${Number(p.id)}">${esc(p.type || '')}</small></div>
+            ${p.source === 'catalog' && p.variants?.length > 1 ? `<div class="variant-picker"><label for="variant-${Number(p.id)}">Options</label><select class="variant-select" id="variant-${Number(p.id)}" data-variant-select="${Number(p.id)}">${p.variants.map((variant, index) => `<option value="${Number(variant.id)}" data-price="${Number(variant.price)}" data-available="${variant.available ? 'true' : 'false'}" ${index === 0 ? 'selected' : ''}>${esc(variant.title)} · ${variant.price > 0 ? `₹${formatRupees(variant.price)}` : 'Price on request'}${variant.available ? '' : ' · Out of stock'}</option>`).join('')}</select></div>` : ''}
+            <div class="price">${p.source === 'catalog' && Number(p.price) <= 0 ? 'Price on request' : `₹${formatRupees(p.price || 0)}`} <small data-price-type="${Number(p.id)}">${esc(p.type || '')}</small></div>
             <div class="btn-group">
               <button class="btn btn-cart" data-add-to-cart="${Number(p.id)}" data-variant-id="${Number(p.variants?.[0]?.id || 0)}"><i class="fas fa-cart-plus"></i> Add to cart</button>
               <button class="btn btn-chat" data-chat="${Number(p.id)}"><i class="fab fa-whatsapp"></i> Get Latest Price</button>
               ${p.model ? `<button class="btn btn-3d" type="button" data-model-id="${Number(p.id)}" data-model-src="${esc(p.model)}" data-model-name="${esc(p.name)}"><i class="fas fa-cube"></i> View 3D</button>` : ''}
             </div>
-            ${p.sourceUrl ? `<a class="supplier-link" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">View on Silverline Electronics</a>` : ''}
           </div>
         </div>
       `).join('');
@@ -518,9 +517,8 @@
 
     function chatWA(product, variant) {
       const variantText = variant && variant.title !== 'Default Title' ? `\nOption: ${variant.title}` : '';
-      const sourceText = product.sourceUrl ? `\nSupplier listing: ${product.sourceUrl}` : '';
-      const availability = variant ? (variant.available ? 'In stock on supplier listing' : 'Out of stock on supplier listing') : '';
-      const message = `Hi CCTech IT Solutions!\nI'm interested in:\n${product.name}\nBrand: ${product.brand}\nConfiguration: ${product.config || 'Please share available configuration.'}${variantText}\nPrice shown: ${variant && variant.price > 0 ? `₹${formatRupees(variant.price)}` : Number(product.price) > 0 ? `₹${formatRupees(product.price)}` : 'Price on request'}${availability ? `\nSupplier stock: ${availability}` : ''}${sourceText}\nPlease share the latest price and availability.`;
+      const availability = variant ? (variant.available ? 'Currently listed in stock' : 'Currently listed out of stock') : '';
+      const message = `Hi CCTech IT Solutions!\nI'm interested in:\n${product.name}\nBrand: ${product.brand}\nConfiguration: ${product.config || 'Please share available configuration.'}${variantText}\nPrice shown: ${variant && variant.price > 0 ? `₹${formatRupees(variant.price)}` : Number(product.price) > 0 ? `₹${formatRupees(product.price)}` : 'Price on request'}${availability ? `\nAvailability: ${availability}` : ''}\nPlease share the latest price and availability.`;
       window.open(`https://wa.me/${CCData.whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
     }
 
@@ -533,11 +531,11 @@
       const cartProduct = {
         ...product,
         id: Number(variant?.id || product.id),
-        supplierProductId: product.source === 'silverline' ? Number(product.id) : undefined,
+        supplierProductId: product.source === 'catalog' ? Number(product.id) : undefined,
         variantId: variant ? Number(variant.id) : undefined,
         name: `${product.name}${variantTitle}`,
         price,
-        priceOnRequest: product.source === 'silverline' && price <= 0,
+        priceOnRequest: product.source === 'catalog' && price <= 0,
         supplierAvailable: variant ? Boolean(variant.available) : product.supplierAvailable,
         selectedVariantTitle: variant?.title || '',
         config: variantTitle ? variant.title : product.config

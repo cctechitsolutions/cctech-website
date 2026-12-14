@@ -1,6 +1,5 @@
 (() => {
   const CATALOG_URL = 'https://www.silverlineelectronics.in/products.json?limit=250';
-  const PRODUCT_BASE_URL = 'https://www.silverlineelectronics.in/products/';
   const electronicsCategory = 'Electronics';
   const raspberryPiCategory = 'Raspberry Pi & Accessories';
 
@@ -33,8 +32,6 @@
       firstVariant.title !== 'Default Title' ? firstVariant.title : '',
       firstVariant.sku ? `SKU ${firstVariant.sku}` : ''
     ].filter(Boolean).join(' · ');
-    const sourceUrl = PRODUCT_BASE_URL + encodeURIComponent(product.handle || String(product.id));
-
     const rawVendor = cleanText(product.vendor);
     return {
       id: Number(product.id),
@@ -42,40 +39,38 @@
       mainCategory: electronicsCategory,
       subCategory: raspberryPiCategory,
       catalogSubCategory: type,
-      brand: rawVendor.toLowerCase() === 'silverlineindia' ? 'Silverline Electronics' : rawVendor || 'Raspberry Pi',
+      brand: rawVendor.toLowerCase() === 'silverlineindia' ? 'Raspberry Pi' : rawVendor || 'Raspberry Pi',
       condition: 'NEW',
       type,
       config,
-      desc: type === 'Raspberry Pi Product' ? 'Raspberry Pi and embedded electronics from Silverline Electronics.' : `${type} from Silverline Electronics.`,
+      desc: type === 'Raspberry Pi Product' ? 'Raspberry Pi and embedded electronics.' : `${type}.`,
       price: firstVariant.price,
       originalPrice: firstVariant.originalPrice,
       image,
       variants,
       supplierAvailable: firstVariant.available,
-      source: 'silverline',
-      sourceName: 'Silverline Electronics',
-      sourceUrl
+      source: 'catalog'
     };
   }
 
-  window.loadSilverlineCatalog = async function() {
+  window.loadElectronicsCatalog = async function() {
     let liveError;
     try {
       const response = await fetch(CATALOG_URL, { cache: 'no-store' });
-      if (!response.ok) throw new Error(`Silverline catalog returned HTTP ${response.status}`);
+      if (!response.ok) throw new Error(`Electronics catalog returned HTTP ${response.status}`);
       const payload = await response.json();
       const products = Array.isArray(payload.products) ? payload.products.map(mapProduct).filter(product => product.id && product.name) : [];
-      if (!products.length) throw new Error('Silverline returned an empty product catalog');
+      if (!products.length) throw new Error('Electronics catalog is empty');
       return { products, mode: 'live', retrievedAt: new Date().toISOString() };
     } catch (error) {
       liveError = error;
     }
 
-    const fallbackResponse = await fetch('catalog-data/silverline-products.json', { cache: 'no-cache' });
-    if (!fallbackResponse.ok) throw liveError || new Error('Silverline catalog snapshot could not be loaded');
+    const fallbackResponse = await fetch('catalog-data/electronics-products.json', { cache: 'no-cache' });
+    if (!fallbackResponse.ok) throw liveError || new Error('Electronics catalog snapshot could not be loaded');
     const fallback = await fallbackResponse.json();
     const products = Array.isArray(fallback.products) ? fallback.products.map(mapProduct).filter(product => product.id && product.name) : [];
-    if (!products.length) throw liveError || new Error('Silverline catalog snapshot is empty');
+    if (!products.length) throw liveError || new Error('Electronics catalog snapshot is empty');
     return { products, mode: 'cached', retrievedAt: fallback.retrievedAt || '' };
   };
 })();

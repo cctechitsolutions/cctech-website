@@ -46,7 +46,7 @@
       "id": 9357158318302,
       "title": "Raspberry Pi Smart Display Module for Compute Module 5 – Intel SDM Digital Signage",
       "handle": "raspberry-pi-smart-display-module",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "",
       "variants": [
         {
@@ -68,7 +68,7 @@
       "id": 9312978108638,
       "title": "Raspberry Pi Compute Module 5 Programming Jig – Official CM5 Provisioning & Programming Jig",
       "handle": "raspberry-pi-compute-module-5-programming-jig",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "programmer",
       "variants": [
         {
@@ -150,7 +150,7 @@
       "id": 9281852702942,
       "title": "Official Raspberry Pi Touch Display 2 – 10.1-inch Capacitive Touchscreen Display",
       "handle": "official-raspberry-pi-touch-display-2-10-1-inch",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -188,7 +188,7 @@
       "id": 8779558158558,
       "title": "Raspberry Pi Official Compute Module 5- 2GB RAM with No eMMC, 2.4/5.0GHz Wi-Fi & Bluetooth 5.0 Connectivity (CM5102000)",
       "handle": "raspberry-pi-official-compute-module-5-2gb-ram-with-no-emmc-2-4-5-0ghz-wi-fi-bluetooth-5-0-connectivity-cm5102000",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
         {
@@ -214,7 +214,7 @@
       "id": 9100923535582,
       "title": "Raspberry Pi Official AI Hat+2  (Official Raspberry Pi )  (New Launch)",
       "handle": "raspberry-pi-official-ai-hat-official-raspberry-pi",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "Artificial intelligence",
       "variants": [
         {
@@ -293,7 +293,7 @@
       "id": 9020158705886,
       "title": "Raspberry Pi 500 + , The Premium Desktop Computer",
       "handle": "raspberry-pi-500-plus",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "",
       "variants": [
         {
@@ -325,7 +325,7 @@
       "id": 9018105397470,
       "title": "Raspberry Pi M.2 HAT+ (PCIe Expansion Board- Compact Version)",
       "handle": "raspberry-pi-m-2-hat-pcie-expansion-board-compact-version",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Embedded Board",
       "variants": [
         {
@@ -357,7 +357,7 @@
       "id": 8990267834590,
       "title": "Official Raspberry Pi 5-Inch Touch Display 2 – Capacitive Touchscreen",
       "handle": "official-raspberry-pi-5-inch-touch-display-2-capacitive-touchscreen",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -389,7 +389,7 @@
       "id": 8957632708830,
       "title": "Raspberry Pi Camera Module 3 Sensor Assembly- Wide Noir AF",
       "handle": "raspberry-pi-camera-module-3-sensor-assembly-wide-noir-af",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
         {
@@ -415,7 +415,7 @@
       "id": 8957632348382,
       "title": "Raspberry Pi Camera Module 3 Sensor Assembly- Standard Noir AF",
       "handle": "raspberry-pi-camera-module-3-sensor-assembly-standard-noir-af",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
         {
@@ -441,7 +441,7 @@
       "id": 8957631758558,
       "title": "Raspberry Pi Camera Module 3 Sensor Assembly- Wide AF",
       "handle": "raspberry-pi-camera-module-3-sensor-assembly-wide-af",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
         {
@@ -467,7 +467,7 @@
       "id": 8957630775518,
       "title": "Raspberry Pi Camera Module 3 Sensor Assembly- Standard AF",
       "handle": "raspberry-pi-camera-module-3-sensor-assembly-standard-af",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
         {
@@ -493,7 +493,7 @@
       "id": 8957627203806,
       "title": "Raspberry Pi Official Radio Module 2",
       "handle": "raspberry-pi-official-radio-module-2",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Antenna",
       "variants": [
         {
@@ -524,8 +524,8 @@
     {
       "id": 8867279208670,
       "title": "Raspberry Pi  Official 45W USB-C Power Supply - INDIA PIN",
-      "handle": "raspberry-pi-official-45w-usb-c-power-supply-silverline-india",
-      "vendor": "silverlineindia",
+      "handle": "raspberry-pi-official-45w-usb-c-power-supply-india",
+      "vendor": "Raspberry Pi",
       "product_type": "Power Supply",
       "variants": [
         {
@@ -550,8 +550,8 @@
     {
       "id": 8851650838750,
       "title": "Raspberry Pi PoE+ Injector by Raspberry Pi  (Ships With IEC c13 mains power input Cable) (IN STOCK)",
-      "handle": "raspberry-pi-poe-injector-by-raspberry-pi-ships-with-iec-c13-mains-power-input-cable-silverline-india",
-      "vendor": "Raspberry PI",
+      "handle": "raspberry-pi-poe-injector-by-raspberry-pi-ships-with-iec-c13-mains-power-input-cable-india",
+      "vendor": "Raspberry Pi",
       "product_type": "Power Supply",
       "variants": [
         {
@@ -576,7 +576,7 @@
     {
       "id": 8844890734814,
       "title": "RP2350B- Raspberry PI Microcontroller Chip (IN Stock)",
-      "handle": "rp2350b-raspberry-pi-microcontroller-chip-in-stock-silverline-india",
+      "handle": "rp2350b-raspberry-pi-microcontroller-chip-in-stock-india",
       "vendor": "Raspberry Pi",
       "product_type": "Integrated Circuits (Chips)",
       "variants": [
@@ -605,7 +605,7 @@
     {
       "id": 8844882182366,
       "title": "RP2350A- Raspberry PI Microcontroller Chip (IN Stock)",
-      "handle": "rp2350a-raspberry-pi-microcontroller-chip-in-stock-silverline-india",
+      "handle": "rp2350a-raspberry-pi-microcontroller-chip-in-stock-india",
       "vendor": "Raspberry Pi",
       "product_type": "Integrated Circuits (Chips)",
       "variants": [
@@ -634,8 +634,8 @@
     {
       "id": 8782941946078,
       "title": "Raspberry Pi 5 Model B 16GB Ram (IN STOCK)",
-      "handle": "raspberry-pi-5-16gb-ram-silverline-raspberry-pi-india",
-      "vendor": "Raspberry PI",
+      "handle": "raspberry-pi-5-16gb-ram-raspberry-pi-india",
+      "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
         {
@@ -666,8 +666,8 @@
     {
       "id": 8758608724190,
       "title": "Raspberry Pi Official 15.6\" Monitor (IN STOCK)",
-      "handle": "raspberry-pi-official-15-6-monitor-silverline-india",
-      "vendor": "Raspberry PI",
+      "handle": "raspberry-pi-official-15-6-monitor-india",
+      "vendor": "Raspberry Pi",
       "product_type": "Monitor",
       "variants": [
         {
@@ -698,8 +698,8 @@
     {
       "id": 8758598631646,
       "title": "Raspberry Pi 500 Complete Computer Kit (US Layout )",
-      "handle": "raspberry-pi-500-complete-computer-kit-us-layout-silverline-india",
-      "vendor": "Raspberry PI",
+      "handle": "raspberry-pi-500-complete-computer-kit-us-layout-india",
+      "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
         {
@@ -733,8 +733,8 @@
     {
       "id": 8758594568414,
       "title": "Raspberry Pi 500 Unit (US Layout )",
-      "handle": "raspberry-pi-500-unit-us-layout-silverline-india",
-      "vendor": "Raspberry PI",
+      "handle": "raspberry-pi-500-unit-us-layout-india",
+      "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
         {
@@ -765,8 +765,8 @@
     {
       "id": 8748226445534,
       "title": "Raspberry Pi Development Kit for Compute Module 5 ( Shipment in 3 days from date of order)",
-      "handle": "raspberry-pi-development-kit-for-compute-module-5-silverline-india",
-      "vendor": "silverlineindia",
+      "handle": "raspberry-pi-development-kit-for-compute-module-5-india",
+      "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
       "variants": [
         {
@@ -794,8 +794,8 @@
     {
       "id": 8748225691870,
       "title": "Raspberry Pi Compute Module 5 Official IO Case (IN STOCK)",
-      "handle": "raspberry-pi-compute-module-5-official-io-case-silverline-india",
-      "vendor": "silverlineindia",
+      "handle": "raspberry-pi-compute-module-5-official-io-case-india",
+      "vendor": "Raspberry Pi",
       "product_type": "Case",
       "variants": [
         {
@@ -826,8 +826,8 @@
     {
       "id": 8748225134814,
       "title": "Raspberry Pi Compute Module 5 Official IO board (IN STOCK)",
-      "handle": "raspberry-pi-compute-module-5-official-io-board-silverline-india",
-      "vendor": "silverlineindia",
+      "handle": "raspberry-pi-compute-module-5-official-io-board-india",
+      "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
         {
@@ -853,7 +853,7 @@
       "id": 8748223398110,
       "title": "Raspberry Pi Official Compute Module 5 Passive Cooler (IN STOCK)",
       "handle": "raspberry-pi-official-compute-module-5-passive-cooler",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "Heatsink",
       "variants": [
         {
@@ -879,7 +879,7 @@
       "id": 8748223332574,
       "title": "Raspberry Pi Official Compute Module 5- 2GB RAM with 32GB eMMC, 2.4/5.0GHz Wi-Fi & Bluetooth 5.0 Connectivity (CM5102032)",
       "handle": "raspberry-pi-official-compute-module-5-2gb-ram-with-32gb-emmc-2-4-5-0ghz-wi-fi-bluetooth-5-0-connectivity-cm5102032",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
         {
@@ -905,7 +905,7 @@
       "id": 8748223168734,
       "title": "Raspberry Pi Official Compute Module 5- 4GB RAM with 16GB eMMC, 2.4/5.0GHz Wi-Fi & Bluetooth 5.0 Connectivity (CM5104016)",
       "handle": "raspberry-pi-official-compute-module-5-4gb-ram-with-16gb-emmc-2-4-5-0ghz-wi-fi-bluetooth-5-0-connectivity-cm5104016",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
         {
@@ -931,7 +931,7 @@
       "id": 8748222808286,
       "title": "Raspberry Pi Official Compute Module 5- 4GB RAM with 32GB eMMC, 2.4/5.0GHz Wi-Fi & Bluetooth 5.0 Connectivity (CM5104032) (IN STOCK)",
       "handle": "raspberry-pi-official-compute-module-5-4gb-ram-with-32gb-emmc-2-4-5-0ghz-wi-fi-bluetooth-5-0-connectivity-cm5108032-copy",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
         {
@@ -956,8 +956,8 @@
     {
       "id": 8748222283998,
       "title": "Raspberry Pi Official Compute Module 5- 8GB RAM with 32GB eMMC, 2.4/5.0GHz Wi-Fi & Bluetooth 5.0 Connectivity (CM5108032)",
-      "handle": "raspberry-pi-compute-module-5-8gb-ram-32gb-emmc-2-4-5-0ghz-wi-fi-bluetooth-5-0-cm5108032-silverline-india",
-      "vendor": "silverlineindia",
+      "handle": "raspberry-pi-compute-module-5-8gb-ram-32gb-emmc-2-4-5-0ghz-wi-fi-bluetooth-5-0-cm5108032-india",
+      "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
         {
@@ -983,7 +983,7 @@
       "id": 8748221137118,
       "title": "Raspberry Pi Compute Module 5 - CM5002000 (Non wireless)",
       "handle": "raspberry-pi-compute-module-5-with-wireless-pick-ram-emmc",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
         {
@@ -1044,8 +1044,8 @@
     {
       "id": 8746574741726,
       "title": "Raspberry Pi Pico 2W (Wireless) (IN STOCK)",
-      "handle": "raspberry-pi-pico2w-silverline-india",
-      "vendor": "silverlineindia",
+      "handle": "raspberry-pi-pico2w-india",
+      "vendor": "Raspberry Pi",
       "product_type": "Embedded Board",
       "variants": [
         {
@@ -1071,7 +1071,7 @@
       "id": 8727486595294,
       "title": "Raspberry Pi Official USB 3.0 HUB",
       "handle": "raspberry-pi-official-usb-3-0-hub",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "",
       "variants": [
         {
@@ -1096,8 +1096,8 @@
     {
       "id": 8724474888414,
       "title": "Raspberry Pi Official Touch Display 2",
-      "handle": "raspberry-pi-official-touch-display-2-silverline-india",
-      "vendor": "silverlineindia",
+      "handle": "raspberry-pi-official-touch-display-2-india",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -1125,8 +1125,8 @@
     {
       "id": 8714213785822,
       "title": "Official Raspberry Pi AI Hat+ 26 TOPS (Artificial intelligence. Authentically impressive)",
-      "handle": "official-raspberry-pi-ai-hat-26-tops-artificial-intelligence-authentically-impressive-silverline-india",
-      "vendor": "Raspberry PI",
+      "handle": "official-raspberry-pi-ai-hat-26-tops-artificial-intelligence-authentically-impressive-india",
+      "vendor": "Raspberry Pi",
       "product_type": "Artificial intelligence",
       "variants": [
         {
@@ -1158,7 +1158,7 @@
       "id": 8714211983582,
       "title": "Official Raspberry Pi AI Hat+ 13 TOPS (Artificial intelligence. Authentically impressive)",
       "handle": "official-raspberry-pi-ai-hat-13-tops-raspberry-pi-official-distributor",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Artificial intelligence",
       "variants": [
         {
@@ -1190,7 +1190,7 @@
       "id": 8714191732958,
       "title": "Raspberry Pi Official SSD Kit IOPS3 50k- 512gb (IN STOCK)",
       "handle": "raspberry-pi-official-ssd-kit-iops3-50k-512gb",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "SSD",
       "variants": [
         {
@@ -1215,8 +1215,8 @@
     {
       "id": 8714180231390,
       "title": "Raspberry Pi Official SSD Kit IOPS3 40k- 256gb",
-      "handle": "raspberry-pi-official-ssd-kit-iops3-40k-256gb-silverline-electronics-official-distributor",
-      "vendor": "Raspberry PI",
+      "handle": "raspberry-pi-official-ssd-kit-iops3-40k-256gb-electronics-official-distributor",
+      "vendor": "Raspberry Pi",
       "product_type": "SSD",
       "variants": [
         {
@@ -1242,7 +1242,7 @@
       "id": 8714037592286,
       "title": "Official Raspberry Pi SSD Kit IOPS3 50K- 256Gb SSD",
       "handle": "official-raspberry-pi-ssd-kit-iops3-50k-256gb-ssd",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "SSD",
       "variants": [
         {
@@ -1264,7 +1264,7 @@
       "id": 8714028712158,
       "title": "Raspberry Pi Official High Quality SSD Card- 512gb (IN STOCK)",
       "handle": "raspberry-pi-official-high-quality-ssd-card-512gb",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "SSD",
       "variants": [
         {
@@ -1293,7 +1293,7 @@
       "id": 8714027696350,
       "title": "Raspberry Pi Official High Quality SSD Card- 256gb (IN STOCK)",
       "handle": "raspberry-pi-official-high-quality-ssd-card-256gb-raspberry-pi-distributor",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "SSD",
       "variants": [
         {
@@ -1321,8 +1321,8 @@
     {
       "id": 8698480525534,
       "title": "Official Raspberry Pi 5 Bumper Case - Base Protection For Raspberry Pi 5 (IN STOCK)",
-      "handle": "official-raspberry-pi-5-bumper-case-base-protection-for-raspberry-pi-5-silverline-india",
-      "vendor": "Raspberry PI",
+      "handle": "official-raspberry-pi-5-bumper-case-base-protection-for-raspberry-pi-5-india",
+      "vendor": "Raspberry Pi",
       "product_type": "Case",
       "variants": [
         {
@@ -1351,7 +1351,7 @@
       "id": 8691597082846,
       "title": "Official Raspberry Pi Ai Camera- Built With Sony IMX500 Sensor (IN STOCK)",
       "handle": "official-raspberry-pi-ai-camera-built-with-sony-imx500-sensor-official-raspberrypi-channel-partner",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
         {
@@ -1383,7 +1383,7 @@
       "id": 8684403917022,
       "title": "Official Raspberry Pi 5 Desktop Kit (With Official Raspberry Pi Beginners Guide)",
       "handle": "official-raspberry-pi-5-desktop-kit-with-official-raspberry-pi-beginners-guide",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "",
       "variants": [
         {
@@ -1424,7 +1424,7 @@
       "id": 8684321734878,
       "title": "Raspberry Pi Official 64GB V3.0 , A2 Class Micro SD Card",
       "handle": "raspberry-pi-official-64gb-v3-0-a2-class-micro-sd-card",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Micro SD Card",
       "variants": [
         {
@@ -1450,7 +1450,7 @@
       "id": 8668044886238,
       "title": "Raspberry Pi Official 32GB V3.0 , A2 Class Micro SD Card",
       "handle": "raspberry-pi-official-32gb-v3-0-a2-class-micro-sd-card",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Micro SD Card",
       "variants": [
         {
@@ -1522,8 +1522,8 @@
     {
       "id": 8640608075998,
       "title": "Raspberry Pico 2 (IN STOCK)",
-      "handle": "raspberry-pico-2-silverline-india",
-      "vendor": "silverlineindia",
+      "handle": "raspberry-pico-2-india",
+      "vendor": "Raspberry Pi",
       "product_type": "Microcontroller Board",
       "variants": [
         {
@@ -1551,7 +1551,7 @@
     {
       "id": 8536281088222,
       "title": "Raspberry Pi Official AI Kit",
-      "handle": "raspberry-pi-official-ai-kit-silverline-india",
+      "handle": "raspberry-pi-official-ai-kit-india",
       "vendor": "Raspberry Pi",
       "product_type": "pHats & Hats",
       "variants": [
@@ -1583,7 +1583,7 @@
     {
       "id": 8486049218782,
       "title": "Raspberry Pi M.2 HAT+",
-      "handle": "raspberry-pi-m-2-hat-silverline-india",
+      "handle": "raspberry-pi-m-2-hat-india",
       "vendor": "Raspberry Pi",
       "product_type": "Hat/pHat",
       "variants": [
@@ -1659,7 +1659,7 @@
     {
       "id": 8271360458974,
       "title": "Raspberry Pi 5 Model B 4GB RAM Starter Kit  (INCLUDES PI 5 Official POWER SUPPLY) (IN Stock)",
-      "handle": "raspberry-pi-5-model-b-4gb-ram-starter-kit-includes-pi-5-official-powersupply-silverline-india",
+      "handle": "raspberry-pi-5-model-b-4gb-ram-starter-kit-includes-pi-5-official-powersupply-india",
       "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
@@ -1883,7 +1883,7 @@
     {
       "id": 8154638155998,
       "title": "Raspberry Pi 5 Official RTC Battery",
-      "handle": "raspberry-pi-5-official-rtc-battery-silverline-india",
+      "handle": "raspberry-pi-5-official-rtc-battery-india",
       "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
@@ -1941,7 +1941,7 @@
     {
       "id": 8154636157150,
       "title": "Raspberry Pi 5 Official Red & White Case",
-      "handle": "raspberry-pi-5-official-red-white-case-silverline-india",
+      "handle": "raspberry-pi-5-official-red-white-case-india",
       "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
@@ -2199,8 +2199,8 @@
     },
     {
       "id": 8068661575902,
-      "title": "Silverline Raspberry Pi 4 Model B 1 Gb Starter Kit (IN STOCK)",
-      "handle": "copy-of-silverline-raspberry-pi-4-model-b-8-gb-starter-kit",
+      "title": "Raspberry Pi 4 Model B 1 Gb Starter Kit (IN STOCK)",
+      "handle": "copy-of-raspberry-pi-4-model-b-8-gb-starter-kit",
       "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
       "variants": [
@@ -2277,7 +2277,7 @@
       "id": 7955660800222,
       "title": "Raspberry Pi Global Shutter Camera",
       "handle": "raspberry-pi-global-shutter-camera",
-      "vendor": "RaspberryPi",
+      "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
         {
@@ -2344,7 +2344,7 @@
       "id": 7920156934366,
       "title": "Raspberry Pi High Quality Camera – M12 mount",
       "handle": "test-7",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
         {
@@ -2402,7 +2402,7 @@
       "id": 7920156049630,
       "title": "Raspberry Pi Camera Module 3 (Autofocus, HDR)",
       "handle": "test-3",
-      "vendor": "Raspberry Po",
+      "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
         {
@@ -2543,7 +2543,7 @@
     {
       "id": 7292618539177,
       "title": "Raspberry Pi Zero 2W (IN STOCK)",
-      "handle": "raspberry-pi-zero-2-silverline-india-authorised-distributor",
+      "handle": "raspberry-pi-zero-2-india-authorised-distributor",
       "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
@@ -2575,7 +2575,7 @@
     {
       "id": 7127353819305,
       "title": "Raspberry Pi 4 Model B 8GB (IN STOCK)",
-      "handle": "raspberry-pi-4-model-b-8gb-silverline-india",
+      "handle": "raspberry-pi-4-model-b-8gb-india",
       "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
@@ -2623,7 +2623,7 @@
       "id": 7699576750302,
       "title": "Raspberry Pi Camera Module 3 NOIR (Autofocus, HDR)",
       "handle": "copy-of-test-2",
-      "vendor": "Raspberry PI",
+      "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
         {
@@ -2706,7 +2706,7 @@
     {
       "id": 7127345889449,
       "title": "Raspberry Pi 4 Model B 4GB (In Stock)",
-      "handle": "raspberry-pi-4-model-b-4gb-silverline-india",
+      "handle": "raspberry-pi-4-model-b-4gb-india",
       "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
@@ -2753,7 +2753,7 @@
     {
       "id": 7134608195753,
       "title": "Official Raspberry Pi Micro HDMI to Standard HDMI (A/M) Cable- 2m, White",
-      "handle": "official-raspberry-pi-micro-hdmi-to-standard-hdmi-a-m-cable-2m-white-silverline-india",
+      "handle": "official-raspberry-pi-micro-hdmi-to-standard-hdmi-a-m-cable-2m-white-india",
       "vendor": "Raspberry Pi",
       "product_type": "Cables & Converters",
       "variants": [
@@ -2780,7 +2780,7 @@
       "id": 7176028029097,
       "title": "Official SanDisk Micro SD/SDHC 32GB Class 10 Memory Card",
       "handle": "copy-of-sandisk-micro-sd-sdhc-16gb-class-10-memory-card-up-to-98mb-s-speed",
-      "vendor": "Sandisk",
+      "vendor": "Raspberry Pi",
       "product_type": "Memory",
       "variants": [
         {
@@ -2814,7 +2814,7 @@
     {
       "id": 7136876069033,
       "title": "Official Raspberry Pi Mouse- Red & White",
-      "handle": "official-raspberry-pi-mouse-red-white-silverline-india",
+      "handle": "official-raspberry-pi-mouse-red-white-india",
       "vendor": "Raspberry Pi",
       "product_type": "Official Accessories",
       "variants": [
@@ -2840,7 +2840,7 @@
     {
       "id": 7167015125161,
       "title": "Raspberry Pi 4 Model B 4 Gb Starter Kit (IN STOCK)",
-      "handle": "copy-of-silverline-raspberry-pi-4-model-b-2-gb-starter-kit",
+      "handle": "copy-of-raspberry-pi-4-model-b-2-gb-starter-kit",
       "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
       "variants": [
@@ -2945,7 +2945,7 @@
     {
       "id": 7137219575977,
       "title": "Compute Module 3+- 32Gb",
-      "handle": "compute-module-3-plus-32gb-silverline-india",
+      "handle": "compute-module-3-plus-32gb-india",
       "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
@@ -3009,7 +3009,7 @@
     {
       "id": 7136928071849,
       "title": "Official Raspberry Pi Beginner's Guide - 4th Edition",
-      "handle": "official-raspberry-pi-beginners-guide-4th-edition-silverline-india",
+      "handle": "official-raspberry-pi-beginners-guide-4th-edition-india",
       "vendor": "Raspberry Pi",
       "product_type": "Books & Guides",
       "variants": [
@@ -3034,8 +3034,8 @@
     },
     {
       "id": 7167134040233,
-      "title": "Raspberry Pi 4 Model B 4GB Silverline Comprehensive Kit",
-      "handle": "raspberry-pi-4-model-b-4gb-silverline-comprehensive-kit",
+      "title": "Raspberry Pi 4 Model B 4GB Comprehensive Kit",
+      "handle": "raspberry-pi-4-model-b-4gb-comprehensive-kit",
       "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
       "variants": [
@@ -3061,7 +3061,7 @@
     {
       "id": 7129052905641,
       "title": "Raspberry Pi 3 Model B+",
-      "handle": "raspberry-pi-3-model-bplus-silverline-india",
+      "handle": "raspberry-pi-3-model-bplus-india",
       "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
@@ -3114,7 +3114,7 @@
     {
       "id": 7112730771625,
       "title": "Raspberry Pi 400 unit",
-      "handle": "raspberry-pi-400-unit-silverline-india",
+      "handle": "raspberry-pi-400-unit-india",
       "vendor": "Raspberry Pi",
       "product_type": "Personal Computer",
       "variants": [
@@ -3187,7 +3187,7 @@
     {
       "id": 7129028100265,
       "title": "Raspberry Pi 3 Model A+",
-      "handle": "raspberry-pi-3-model-a-plus-silverline-india",
+      "handle": "raspberry-pi-3-model-a-plus-india",
       "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
@@ -3217,7 +3217,7 @@
       "id": 7178056302761,
       "title": "Sandisk 32GB microSD Card with NOOBS",
       "handle": "copy-of-official-sandisk-micro-sd-sdhc-32gb-class-10-memory-card-1",
-      "vendor": "Sandisk",
+      "vendor": "Raspberry Pi",
       "product_type": "Memory",
       "variants": [
         {
@@ -3274,7 +3274,7 @@
     {
       "id": 7292644032681,
       "title": "Official Raspberry Pi Mini HDMI to Standard HDMI Cable",
-      "handle": "official-raspberry-pi-mini-hdmi-to-standard-hdmi-cable-silverline-india",
+      "handle": "official-raspberry-pi-mini-hdmi-to-standard-hdmi-cable-india",
       "vendor": "Raspberry Pi",
       "product_type": "Cables",
       "variants": [
@@ -3388,7 +3388,7 @@
       "id": 7178008166569,
       "title": "16GB microSD Card with NOOBS",
       "handle": "copy-of-sandisk-micro-sd-sdhc-16gb-class-10-memory-card-up-to-98mb-s-speed-1",
-      "vendor": "Sandisk",
+      "vendor": "Raspberry Pi",
       "product_type": "Memory",
       "variants": [
         {
@@ -3414,7 +3414,7 @@
       "id": 7176027504809,
       "title": "SanDisk Micro SD/SDHC 16GB Class 10 Memory Card (Up to 98MB/s Speed)",
       "handle": "sandisk-micro-sd-sdhc-16gb-class-10-memory-card-up-to-98mb-s-speed",
-      "vendor": "Sandisk",
+      "vendor": "Raspberry Pi",
       "product_type": "Memory",
       "variants": [
         {
@@ -3449,7 +3449,7 @@
       "id": 7175643267241,
       "title": "Raspberry Pi USB Plug and Play Desktop Microphone For Raspberry Pi",
       "handle": "copy-of-5mp-camera-module-for-raspberry-pi",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Microphone",
       "variants": [
         {
@@ -3475,7 +3475,7 @@
       "id": 7175639859369,
       "title": "5Mp Camera Module For Raspberry Pi",
       "handle": "copy-of-waveshare-relay-board-for-raspberry-pi-4-3-2-zero",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
         {
@@ -3504,7 +3504,7 @@
       "id": 7175636615337,
       "title": "Waveshare Relay Board For Raspberry Pi 4/3/2/Zero",
       "handle": "copy-of-ds3231-real-time-clock-module-3-3v-5v-high-precision-with-battery",
-      "vendor": "Waveshare",
+      "vendor": "Raspberry Pi",
       "product_type": "Sensors & Shields",
       "variants": [
         {
@@ -3533,7 +3533,7 @@
       "id": 7175634583721,
       "title": "DS3231 Real Time Clock Module 3.3V 5V High Precision, with battery",
       "handle": "copy-of-ds3231-rtc-module-precise-real-time-clock-i2c-at24c32-blue",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Sensors & Shields",
       "variants": [
         {
@@ -3565,7 +3565,7 @@
       "id": 7175633698985,
       "title": "DS3231 RTC Module Precise Real Time Clock I2C AT24C32 (Blue)",
       "handle": "ds3231-rtc-module-precise-real-time-clock-i2c-at24c32-blue",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Sensors & Shields",
       "variants": [
         {
@@ -3603,7 +3603,7 @@
       "id": 7175618003113,
       "title": "40 Pin Red GPIO Extension Board for Raspberry Pi (With GPIO Cable)",
       "handle": "copy-of-raspberry-pi-gpio-reference-board",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Sensors & Shields",
       "variants": [
         {
@@ -3635,7 +3635,7 @@
       "id": 7175616626857,
       "title": "Raspberry Pi GPIO reference Board",
       "handle": "copy-of-raspberry-pi-gpio-expansion-shield-for-pi-2-3-4-b-b-module",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Sensors & Shields",
       "variants": [
         {
@@ -3664,7 +3664,7 @@
       "id": 7175615316137,
       "title": "Raspberry Pi GPIO Expansion Shield For PI 2/3/4 B B+ Module",
       "handle": "copy-of-raspberry-pi-gpio-uart-hat-shield-v1-0",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Sensors & Shields",
       "variants": [
         {
@@ -3693,7 +3693,7 @@
       "id": 7175614496937,
       "title": "Raspberry Pi GPIO UART HAT/ Shield V1.0",
       "handle": "raspberry-pi-gpio-uart-hat-shield-v1-0",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Sensors & Shields",
       "variants": [
         {
@@ -3728,7 +3728,7 @@
       "id": 7175607910569,
       "title": "5V Dual Cooling Fan For Raspberry Pi 4 Radiator with Thermal Adhesive",
       "handle": "copy-of-high-quality-dc-5v-cooling-fan-for-raspberry-pi-4-3",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "",
       "variants": [
         {
@@ -3760,7 +3760,7 @@
       "id": 7175606829225,
       "title": "High Quality DC 5V Cooling Fan For Raspberry Pi 4/3",
       "handle": "high-quality-dc-5v-cooling-fan-for-raspberry-pi-4-3",
-      "vendor": "silverlineindia",
+      "vendor": "Raspberry Pi",
       "product_type": "",
       "variants": [
         {
@@ -3789,7 +3789,7 @@
       "id": 7175597818025,
       "title": "High Quality 3 in 1 Raspberry Pi Aluminium Heat Sink for Pi 3",
       "handle": "copy-of-high-quality-aluminium-heat-sink-set-for-raspberry-pi-4-white",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Heatsink",
       "variants": [
         {
@@ -3815,7 +3815,7 @@
       "id": 7175595163817,
       "title": "High Quality Aluminium Heat Sink set for Raspberry Pi 4 (White)",
       "handle": "copy-of-high-quality-copper-heatsink-for-raspberry-pi-4-3-zero-heavy-duty",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Heatsink",
       "variants": [
         {
@@ -3850,7 +3850,7 @@
       "id": 7175591919785,
       "title": "High Quality Copper Heatsink For Raspberry Pi 4/3/Zero (Heavy Duty)",
       "handle": "copy-of-high-quality-big-green-small-sliveraluminum-heat-sink-set-for-raspberry-pi",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Heatsink",
       "variants": [
         {
@@ -3879,7 +3879,7 @@
       "id": 7175591035049,
       "title": "High Quality Big Green + Small SliverAluminum Heat Sink Set for Raspberry Pi",
       "handle": "copy-of-strong-heat-sink-set-with-high-quality-blue-aluminum-oxide-alloy-heatsink",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Heatsink",
       "variants": [
         {
@@ -3905,7 +3905,7 @@
       "id": 7175589822633,
       "title": "Strong Heat Sink Set with High Quality Blue Aluminum Oxide Alloy Heatsink",
       "handle": "copy-of-ultra-strong-high-quality-copper-heatsink-set-for-raspberry-pi",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Heatsink",
       "variants": [
         {
@@ -3940,7 +3940,7 @@
       "id": 7175583039657,
       "title": "Ultra Strong High Quality Copper Heatsink Set For Raspberry Pi",
       "handle": "copy-of-ultra-strong-high-quality-heavy-copper-heatsink-set-for-raspberry-pi",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Heatsink",
       "variants": [
         {
@@ -3969,7 +3969,7 @@
       "id": 7175582417065,
       "title": "Ultra Strong High Quality Heavy Copper Heatsink Set For Raspberry Pi",
       "handle": "ultra-strong-high-quality-heavy-copper-heatsink-set-for-raspberry-pi",
-      "vendor": "Generic",
+      "vendor": "Raspberry Pi",
       "product_type": "Heatsink",
       "variants": [
         {
@@ -4001,7 +4001,7 @@
       "id": 7172775674025,
       "title": "13.3inch Capacitive Touch Screen LCD with Case V2, 1920×1080, HDMI, IPS, Various Systems Support",
       "handle": "copy-of-10-1inch-capacitive-touch-screen-lcd-b-with-case-1280-800-hdmi-ips-screen-low-power",
-      "vendor": "Waveshare",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -4030,7 +4030,7 @@
       "id": 7172767416489,
       "title": "10.1inch Capacitive Touch Screen LCD (B) with Case, 1280×800, HDMI, IPS Screen, Low Power",
       "handle": "copy-of-7inch-resistive-touch-screen-lcd-1024-600-hdmi-ips-various-systems-support",
-      "vendor": "Waveshare",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -4062,7 +4062,7 @@
       "id": 7172758241449,
       "title": "7inch Resistive Touch Screen LCD (C Grade), 1024×600, HDMI, IPS, Various Systems Support",
       "handle": "copy-of-7inch-capacitive-touch-screen-lcd-b-800-480-hdmi-low-power",
-      "vendor": "Waveshare",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -4094,7 +4094,7 @@
       "id": 7172751196329,
       "title": "7inch Capacitive Touch Screen LCD (B), 800×480, HDMI, Low Power",
       "handle": "copy-of-5inch-resistive-touch-screen-lcd-b-800-480-hdmi-low-power-consumption",
-      "vendor": "Waveshare",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -4126,7 +4126,7 @@
       "id": 7172745330857,
       "title": "5inch Resistive Touch Screen LCD (B), 800×480, HDMI, Low Power Consumption",
       "handle": "copy-of-3-5inch-rpi-lcd-a-480x320-2",
-      "vendor": "Waveshare",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -4158,7 +4158,7 @@
       "id": 7172734124201,
       "title": "5inch Resistive Touch Screen LCD, 800×480, HDMI, Low Power",
       "handle": "copy-of-3-5inch-rpi-lcd-a-480x320-1",
-      "vendor": "Waveshare",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -4190,7 +4190,7 @@
       "id": 7172702797993,
       "title": "10.1inch Capacitive Touch Screen LCD (H) with Case, 1024×600, HDMI, Various Systems Support",
       "handle": "copy-of-3-5inch-rpi-lcd-a-480x320",
-      "vendor": "Waveshare",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -4222,7 +4222,7 @@
       "id": 7172684087465,
       "title": "3.5inch RPi LCD (A), 480x320",
       "handle": "3-5inch-rpi-lcd-a-480x320",
-      "vendor": "Waveshare",
+      "vendor": "Raspberry Pi",
       "product_type": "Display",
       "variants": [
         {
@@ -4392,8 +4392,8 @@
     },
     {
       "id": 7167254167721,
-      "title": "Silverline Raspberry Pi Zero Essentials Pack",
-      "handle": "copy-of-silverline-raspberry-pi-zero-basic-pack",
+      "title": "Raspberry Pi Zero Essentials Pack",
+      "handle": "copy-of-raspberry-pi-zero-basic-pack",
       "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
       "variants": [
@@ -4427,7 +4427,7 @@
     },
     {
       "id": 7167250301097,
-      "title": "Silverline Raspberry Pi Zero Basic Pack",
+      "title": "Raspberry Pi Zero Basic Pack",
       "handle": "copy-of-raspberry-pi-zero-w-basic-pack",
       "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
@@ -4485,8 +4485,8 @@
     },
     {
       "id": 7167134367913,
-      "title": "Raspberry Pi 4 Model B 8GB Silverline Comprehensive Kit",
-      "handle": "copy-of-raspberry-pi-4-model-b-4gb-silverline-comprehensive-kit",
+      "title": "Raspberry Pi 4 Model B 8GB Comprehensive Kit",
+      "handle": "copy-of-raspberry-pi-4-model-b-4gb-comprehensive-kit",
       "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
       "variants": [
@@ -4511,8 +4511,8 @@
     },
     {
       "id": 7167120539817,
-      "title": "Raspberry Pi 4 Model B 2GB Silverline Comprehensive Kit",
-      "handle": "raspberry-pi-4-model-b-2gb-silverline-comprehensive-kit",
+      "title": "Raspberry Pi 4 Model B 2GB Comprehensive Kit",
+      "handle": "raspberry-pi-4-model-b-2gb-comprehensive-kit",
       "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
       "variants": [
@@ -4598,8 +4598,8 @@
     },
     {
       "id": 7167042650281,
-      "title": "Silverline Raspberry Pi 4 Model B Official Accessories Pack",
-      "handle": "silverline-raspberry-pi-4-model-b-official-accessories-pack",
+      "title": "Raspberry Pi 4 Model B Official Accessories Pack",
+      "handle": "raspberry-pi-4-model-b-official-accessories-pack",
       "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
       "variants": [
@@ -4633,8 +4633,8 @@
     },
     {
       "id": 7167015911593,
-      "title": "Silverline Raspberry Pi 4 Model B 8 Gb Starter Kit",
-      "handle": "copy-of-silverline-raspberry-pi-4-model-b-4-gb-starter-kit",
+      "title": "Raspberry Pi 4 Model B 8 Gb Starter Kit",
+      "handle": "copy-of-raspberry-pi-4-model-b-4-gb-starter-kit",
       "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
       "variants": [
@@ -4659,8 +4659,8 @@
     },
     {
       "id": 7167000084649,
-      "title": "Silverline Raspberry Pi 4 Model B 2 Gb Starter Kit",
-      "handle": "silverline-raspberry-pi-4-model-b-2-gb-starter-kit",
+      "title": "Raspberry Pi 4 Model B 2 Gb Starter Kit",
+      "handle": "raspberry-pi-4-model-b-2-gb-starter-kit",
       "vendor": "Raspberry Pi",
       "product_type": "Raspberry Pi Kits & Bundles",
       "variants": [
@@ -6215,7 +6215,7 @@
     {
       "id": 7137273610409,
       "title": "Lens for the Raspberry Pi High Quality Camera – 6mm Telephoto",
-      "handle": "lens-for-the-raspberry-pi-high-quality-camera-6mm-telephoto-silverline-india",
+      "handle": "lens-for-the-raspberry-pi-high-quality-camera-6mm-telephoto-india",
       "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
@@ -6346,7 +6346,7 @@
     {
       "id": 7137239629993,
       "title": "Compute Module 3",
-      "handle": "compute-module-3-silverline-india",
+      "handle": "compute-module-3-india",
       "vendor": "Raspberry Pi",
       "product_type": "SBC",
       "variants": [
@@ -6474,7 +6474,7 @@
     {
       "id": 7136948158633,
       "title": "Compute Module 4 Antenna Kit",
-      "handle": "compute-module-4-antenna-kit-silverline-india",
+      "handle": "compute-module-4-antenna-kit-india",
       "vendor": "Raspberry Pi",
       "product_type": "Antenna",
       "variants": [
@@ -6544,7 +6544,7 @@
     {
       "id": 7136930398377,
       "title": "The Official Raspberry Pi Camera Guide",
-      "handle": "the-official-raspberry-pi-camera-guide-silverline-india",
+      "handle": "the-official-raspberry-pi-camera-guide-india",
       "vendor": "Raspberry Pi",
       "product_type": "Books & Guides",
       "variants": [
@@ -6614,7 +6614,7 @@
     {
       "id": 7136912933033,
       "title": "Official Raspberry Pi Mouse- Black",
-      "handle": "official-raspberry-pi-mouse-black-silverline-india",
+      "handle": "official-raspberry-pi-mouse-black-india",
       "vendor": "Raspberry Pi",
       "product_type": "Official Accessories",
       "variants": [
@@ -6643,7 +6643,7 @@
     {
       "id": 7136866402473,
       "title": "Official Raspberry Pi Keyboard and Hub- Black",
-      "handle": "official-raspberry-pi-keyboard-and-hub-black-silverline-india",
+      "handle": "official-raspberry-pi-keyboard-and-hub-black-india",
       "vendor": "Raspberry Pi",
       "product_type": "Official Accessories",
       "variants": [
@@ -6704,7 +6704,7 @@
     {
       "id": 7134702403753,
       "title": "Raspberry Pi 4 Official Case Fan",
-      "handle": "raspberry-pi-official-case-fan-with-heatsink-silverline-india",
+      "handle": "raspberry-pi-official-case-fan-with-heatsink-india",
       "vendor": "Raspberry Pi",
       "product_type": "Cooling Tech",
       "variants": [
@@ -6818,7 +6818,7 @@
     {
       "id": 7134695424169,
       "title": "Official Raspberry Pi 3 Case- Black",
-      "handle": "official-raspberry-pi-3-case-black-silverline-india",
+      "handle": "official-raspberry-pi-3-case-black-india",
       "vendor": "Raspberry Pi",
       "product_type": "Case",
       "variants": [
@@ -6946,7 +6946,7 @@
     {
       "id": 7134674616489,
       "title": "Official Raspberry Pi HDMI Cable – Black 1M",
-      "handle": "official-raspberry-pi-hdmi-cable-black-1m-silverline-india",
+      "handle": "official-raspberry-pi-hdmi-cable-black-1m-india",
       "vendor": "Raspberry Pi",
       "product_type": "Cables & Converters",
       "variants": [
@@ -6972,7 +6972,7 @@
     {
       "id": 7134658887849,
       "title": "Official Raspberry Pi HDMI Cable – White 1M",
-      "handle": "official-raspberry-pi-hdmi-cable-white-1m-silverline-india",
+      "handle": "official-raspberry-pi-hdmi-cable-white-1m-india",
       "vendor": "Raspberry Pi",
       "product_type": "Cables & Converters",
       "variants": [
@@ -6998,7 +6998,7 @@
     {
       "id": 7134652137641,
       "title": "Official Raspberry Pi Micro HDMI to Standard HDMI Adapter, White",
-      "handle": "official-raspberry-pi-micro-hdmi-to-standard-hdmi-adapter-white-silverline-india",
+      "handle": "official-raspberry-pi-micro-hdmi-to-standard-hdmi-adapter-white-india",
       "vendor": "Raspberry Pi",
       "product_type": "Cables & Converters",
       "variants": [
@@ -7123,7 +7123,7 @@
     {
       "id": 7134613504169,
       "title": "Official Raspberry Pi Micro HDMI to Standard HDMI (A/M) Cable- 2m, Black",
-      "handle": "official-raspberry-pi-micro-hdmi-to-standard-hdmi-a-m-cable-2m-black-silverline-india",
+      "handle": "official-raspberry-pi-micro-hdmi-to-standard-hdmi-a-m-cable-2m-black-india",
       "vendor": "Raspberry Pi",
       "product_type": "Cables & Converters",
       "variants": [
@@ -7149,7 +7149,7 @@
     {
       "id": 7134605344937,
       "title": "Official Raspberry Pi Micro HDMI to Standard HDMI (A/M) Cable- 1m, Black",
-      "handle": "official-raspberry-pi-micro-hdmi-to-standard-hdmi-a-m-cable-1m-black-silverline-india",
+      "handle": "official-raspberry-pi-micro-hdmi-to-standard-hdmi-a-m-cable-1m-black-india",
       "vendor": "Raspberry Pi",
       "product_type": "Cables & Converters",
       "variants": [
@@ -7175,7 +7175,7 @@
     {
       "id": 7134568513705,
       "title": "Official Raspberry Pi Micro USB to USB-C Adapter – Black",
-      "handle": "official-raspberry-pi-micro-usb-to-usb-c-adapter-black-silverline-india",
+      "handle": "official-raspberry-pi-micro-usb-to-usb-c-adapter-black-india",
       "vendor": "Raspberry Pi",
       "product_type": "Cables & Converters",
       "variants": [
@@ -7294,7 +7294,7 @@
     {
       "id": 7130870415529,
       "title": "Raspberry Pi 15.3W USB-C Power Supply - Official",
-      "handle": "raspberry-pi-15-3w-usb-c-power-supply-official-silverline-india",
+      "handle": "raspberry-pi-15-3w-usb-c-power-supply-official-india",
       "vendor": "Raspberry Pi",
       "product_type": "Power Supply",
       "variants": [
@@ -7416,7 +7416,7 @@
     {
       "id": 7130819559593,
       "title": "Sense HAT",
-      "handle": "raspberry-sense-hat-silverline-india",
+      "handle": "raspberry-sense-hat-india",
       "vendor": "Raspberry Pi",
       "product_type": "Hat/pHat",
       "variants": [
@@ -7454,7 +7454,7 @@
     {
       "id": 7130809303209,
       "title": "Raspberry Pi TV HAT",
-      "handle": "raspberry-pi-tv-hat-silverline-india",
+      "handle": "raspberry-pi-tv-hat-india",
       "vendor": "Raspberry Pi",
       "product_type": "Hat/pHat",
       "variants": [
@@ -7562,7 +7562,7 @@
     {
       "id": 7130689831081,
       "title": "Raspberry Pi High Quality Camera - CS Mount",
-      "handle": "raspberry-pi-high-quality-camera-silverline-india",
+      "handle": "raspberry-pi-high-quality-camera-india",
       "vendor": "Raspberry Pi",
       "product_type": "Camera Module",
       "variants": [
