@@ -67,11 +67,16 @@
         return;
       }
       let total = 0, html = '';
+      const hasUnconfirmedSupplierItems = cart.some(item => item.priceOnRequest || item.supplierAvailable === false);
       cart.forEach((item, index) => {
-        const itemTotal = item.price * item.qty; total += itemTotal;
-        html += `<div class="item"><div class="item-info"><h3>${escapeHtml(item.name || 'Product')}</h3><p>${escapeHtml(item.mainCategory || item.category || 'Product')} • ${escapeHtml(item.brand || 'Product')}</p><p>₹${Number(item.price).toLocaleString()} each</p><div class="price">Subtotal: ₹${itemTotal.toLocaleString()}</div></div><div style="display:flex; align-items:center; flex-wrap:wrap;"><div class="qty-ctrl"><button class="qty-btn" type="button" aria-label="Decrease ${escapeHtml(item.name)} quantity" onclick="changeQty(${index}, -1)">−</button><span class="qty-display">${Number(item.qty)}</span><button class="qty-btn" type="button" aria-label="Increase ${escapeHtml(item.name)} quantity" onclick="changeQty(${index}, 1)">+</button></div><button class="remove" type="button" onclick="removeItem(${index})"><i class="fas fa-trash"></i> Remove</button></div></div>`;
+        const itemTotal = Number(item.price) * Number(item.qty);
+        const includedInEstimate = !item.priceOnRequest && item.supplierAvailable !== false;
+        if(includedInEstimate) total += itemTotal;
+        const unitPrice = item.priceOnRequest ? 'Price on request' : item.supplierAvailable === false ? `Listed out of stock · ₹${Number(item.price).toLocaleString()} last listed` : `₹${Number(item.price).toLocaleString()} each`;
+        const subtotal = includedInEstimate ? `Subtotal: ₹${itemTotal.toLocaleString()}` : 'Not included in estimate';
+        html += `<div class="item"><div class="item-info"><h3>${escapeHtml(item.name || 'Product')}</h3><p>${escapeHtml(item.mainCategory || item.category || 'Product')} • ${escapeHtml(item.brand || 'Product')}</p><p>${unitPrice}</p><div class="price">${subtotal}</div></div><div style="display:flex; align-items:center; flex-wrap:wrap;"><div class="qty-ctrl"><button class="qty-btn" type="button" aria-label="Decrease ${escapeHtml(item.name)} quantity" onclick="changeQty(${index}, -1)">−</button><span class="qty-display">${Number(item.qty)}</span><button class="qty-btn" type="button" aria-label="Increase ${escapeHtml(item.name)} quantity" onclick="changeQty(${index}, 1)">+</button></div><button class="remove" type="button" onclick="removeItem(${index})"><i class="fas fa-trash"></i> Remove</button></div></div>`;
       });
-      html += `<div class="total-section"><div class="total">Total: ₹${total.toLocaleString()}</div><button class="checkout-btn" onclick="location.href='checkout.html'"><i class="fas fa-credit-card"></i> Proceed to Checkout</button><a href="sales-dynamic.html" class="continue"><i class="fas fa-arrow-left"></i> Continue Shopping</a></div>`;
+      html += `<div class="total-section">${hasUnconfirmedSupplierItems ? '<p>Items marked out of stock or price on request are excluded until CCTech confirms them.</p>' : ''}<div class="total">Estimated total: ₹${total.toLocaleString()}</div><button class="checkout-btn" onclick="location.href='checkout.html'"><i class="fas fa-credit-card"></i> Proceed to Checkout</button><a href="sales-dynamic.html" class="continue"><i class="fas fa-arrow-left"></i> Continue Shopping</a></div>`;
       box.innerHTML = html;
     }
     function changeQty(index, change) { if(!cart[index]) return; cart[index].qty = Number(cart[index].qty) + change; if(cart[index].qty <= 0) cart.splice(index, 1); localStorage.setItem('cctech_cart', JSON.stringify(cart)); renderCart(); }

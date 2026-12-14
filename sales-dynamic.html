@@ -78,6 +78,13 @@
     .product-body p { color: #666; font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.5; }
     .price { font-size: 1.8rem; color: #ff9800; font-weight: 700; margin: 0.8rem 0; }
     .price small { font-size: 0.9rem; color: #999; font-weight: normal; }
+    .variant-picker { margin: .9rem 0; }
+    .variant-picker label { display:block; color:#aab9c5; font-size:.82rem; font-weight:600; margin-bottom:.35rem; }
+    .variant-select { width:100%; padding:.65rem .75rem; color:#f5f8fb; background:#101d2b; border:1px solid #ffffff24; border-radius:8px; }
+    .supplier-note { margin:0 0 1.2rem; padding:.85rem 1rem; color:#b9d9d0; background:#10342f88; border:1px solid #52e2c044; border-radius:10px; font-size:.9rem; }
+    .supplier-stock { background:#17352f; color:#83e4bf; }
+    .supplier-stock.unavailable { background:#3a2c26; color:#ffd19e; }
+    .supplier-link { display:inline-block; color:#80e5ca; font-size:.82rem; margin-top:.15rem; text-decoration:underline; text-underline-offset:3px; }
     .btn-group { display: flex; gap: 0.5rem; margin-top: 1rem; }
     .btn { flex: 1; padding: 0.9rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.95rem; }
     .btn-cart { background: #ff9800; color: white; }
@@ -212,6 +219,7 @@
           </select>
         </div>
       </div>
+      <p class="supplier-note hidden" id="supplierCatalogNote" role="status"></p>
       <div class="product-grid" id="productGrid"></div>
     </div>
   </div>
@@ -221,6 +229,7 @@
     <model-viewer id="productModelViewer" camera-controls touch-action="pan-y" shadow-intensity="1" auto-rotate></model-viewer>
   </dialog>
   <script src="database.js?v=10.1"></script>
+  <script src="silverline-catalog.js?v=1.0"></script>
   <script>
     console.log('Sales page loaded');
     console.log('CCData:', CCData);
@@ -230,6 +239,8 @@
     let activeCondition = 'ALL';
     let activeBrand = 'ALL';
     let activeSubCategory = 'ALL';
+    let silverlineCatalogMode = 'unavailable';
+    let silverlineCatalogRetrievedAt = '';
 
     function svgDataUri(label, bgColor, accentColor) {
       const svg = `
@@ -255,13 +266,28 @@
     const defaultProductImage = svgDataUri('Product', '#0d4a6b', '#ff9800');
     function esc(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-    function init() {
+    function formatRupees(value) {
+      return Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    async function init() {
       try {
         if(!CCData || !CCData.products) {
           throw new Error('Database not loaded properly');
         }
-        
         items = CCData.products;
+        try {
+          if (typeof window.loadSilverlineCatalog !== 'function') throw new Error('Supplier catalog loader is unavailable');
+          const supplierCatalog = await window.loadSilverlineCatalog();
+          const localProducts = CCData.products.filter(product => !(product.brand === 'Raspberry Pi' && product.subCategory === 'Raspberry Pi & Accessories'));
+          items = localProducts.concat(supplierCatalog.products);
+          silverlineCatalogMode = supplierCatalog.mode || 'live';
+          silverlineCatalogRetrievedAt = supplierCatalog.retrievedAt || '';
+          console.log('Loaded', supplierCatalog.products.length, 'products from Silverline Electronics');
+        } catch (catalogError) {
+          silverlineCatalogMode = 'unavailable';
+          console.warn('Silverline live catalog could not be loaded; showing CCTech catalog products.', catalogError);
+        }
         console.log('Loaded', items.length, 'products');
         
         if(items.length === 0) {
@@ -352,14 +378,28 @@
       document.getElementById('productView').classList.remove('hidden');
       populateBrandFilter();
       populateSubCategoryFilter();
+      updateSupplierCatalogNote(category);
       applyFilters();
       window.scrollTo(0, 0);
     }
 
     function showCategories() {
       activeCategory = null;
+      document.getElementById('supplierCatalogNote').classList.add('hidden');
       document.getElementById('categoryView').classList.remove('hidden');
       document.getElementById('productView').classList.add('hidden');
+    }
+
+    function updateSupplierCatalogNote(category) {
+      const note = document.getElementById('supplierCatalogNote');
+      const hasSupplierProducts = categoryProducts(category).some(product => product.source === 'silverline');
+      const supplierCategory = category === 'Electronics' || category === 'Raspberry Pi & Accessories';
+      note.textContent = silverlineCatalogMode === 'live'
+        ? 'Live Silverline product images, list prices, options and stock are shown here. CCTech will confirm the latest availability and final amount on WhatsApp.'
+        : silverlineCatalogMode === 'cached'
+          ? `Using a saved Silverline catalog from ${silverlineCatalogRetrievedAt ? new Date(silverlineCatalogRetrievedAt).toLocaleDateString('en-IN') : 'the last update'} because the live feed is unavailable. Confirm current price and stock with CCTech on WhatsApp.`
+        : 'Silverline’s live catalog could not load just now. The CCTech products shown here may not include the full supplier range; please ask us on WhatsApp.';
+      note.classList.toggle('hidden', !hasSupplierProducts && !(supplierCategory && !silverlineCatalogLoaded));
     }
 
     function populateBrandFilter() {
@@ -400,23 +440,44 @@
               <span class="tag tag-brand">${esc(p.brand)}</span>
               <span class="tag tag-sub">${esc((p.mainCategory === activeCategory ? (p.catalogSubCategory || p.subCategory || p.type) : (p.catalogSubCategory || p.type)) || 'Product')}</span>
               <span class="tag tag-condition ${p.condition==='REFURBISHED'?'refurb':''}">${esc(p.condition)}</span>
+              ${p.source === 'silverline' ? `<span class="tag supplier-stock ${p.supplierAvailable ? '' : 'unavailable'}" data-stock-for="${Number(p.id)}">${p.supplierAvailable ? 'In stock' : 'Out of stock'}</span>` : ''}
             </div>
             <h3>${esc(p.name)}</h3>
             ${p.config ? `<p><strong>Config:</strong> ${esc(p.config)}</p>` : ''}
             <p>${esc(p.desc)}</p>
-            <div class="price">₹${Number(p.price || 0).toLocaleString()} <small>${esc(p.type || '')}</small></div>
+            ${p.source === 'silverline' && p.variants?.length > 1 ? `<div class="variant-picker"><label for="variant-${Number(p.id)}">Options</label><select class="variant-select" id="variant-${Number(p.id)}" data-variant-select="${Number(p.id)}">${p.variants.map((variant, index) => `<option value="${Number(variant.id)}" data-price="${Number(variant.price)}" data-available="${variant.available ? 'true' : 'false'}" ${index === 0 ? 'selected' : ''}>${esc(variant.title)} · ${variant.price > 0 ? `₹${formatRupees(variant.price)}` : 'Price on request'}${variant.available ? '' : ' · Out of stock'}</option>`).join('')}</select></div>` : ''}
+            <div class="price">${p.source === 'silverline' && Number(p.price) <= 0 ? 'Price on request' : `₹${formatRupees(p.price || 0)}`} <small data-price-type="${Number(p.id)}">${esc(p.type || '')}</small></div>
             <div class="btn-group">
-              <button class="btn btn-cart" data-add-to-cart="${Number(p.id)}"><i class="fas fa-cart-plus"></i> Add to cart</button>
+              <button class="btn btn-cart" data-add-to-cart="${Number(p.id)}" data-variant-id="${Number(p.variants?.[0]?.id || 0)}"><i class="fas fa-cart-plus"></i> Add to cart</button>
               <button class="btn btn-chat" data-chat="${Number(p.id)}"><i class="fab fa-whatsapp"></i> Get Latest Price</button>
               ${p.model ? `<button class="btn btn-3d" type="button" data-model-id="${Number(p.id)}" data-model-src="${esc(p.model)}" data-model-name="${esc(p.name)}"><i class="fas fa-cube"></i> View 3D</button>` : ''}
             </div>
+            ${p.sourceUrl ? `<a class="supplier-link" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">View on Silverline Electronics</a>` : ''}
           </div>
         </div>
       `).join('');
-      grid.querySelectorAll('[data-add-to-cart]').forEach(button => button.addEventListener('click', () => addToCart(Number(button.dataset.addToCart))));
+      grid.querySelectorAll('[data-variant-select]').forEach(select => select.addEventListener('change', () => {
+        const productId = Number(select.dataset.variantSelect);
+        const product = items.find(item => Number(item.id) === productId);
+        const variant = product?.variants?.find(item => Number(item.id) === Number(select.value));
+        if (!product || !variant) return;
+        const price = grid.querySelector(`[data-price-type="${productId}"]`);
+        if (price) price.textContent = variant.price > 0 ? product.type : 'Price on request';
+        const amount = price?.parentElement;
+        if (amount) amount.firstChild.textContent = variant.price > 0 ? `₹${formatRupees(variant.price)} ` : 'Price on request ';
+        const stock = grid.querySelector(`[data-stock-for="${productId}"]`);
+        if (stock) { stock.textContent = variant.available ? 'In stock' : 'Out of stock'; stock.classList.toggle('unavailable', !variant.available); }
+        const image = select.closest('.product-card')?.querySelector('.product-image img');
+        if (image && variant.image) image.src = variant.image;
+        const addButton = grid.querySelector(`[data-add-to-cart="${productId}"]`);
+        if (addButton) addButton.dataset.variantId = String(variant.id);
+      }));
+      grid.querySelectorAll('[data-add-to-cart]').forEach(button => button.addEventListener('click', () => addToCart(Number(button.dataset.addToCart), Number(button.dataset.variantId) || null)));
       grid.querySelectorAll('[data-chat]').forEach(button => button.addEventListener('click', () => {
         const product = items.find(item => Number(item.id) === Number(button.dataset.chat));
-        if(product) chatWA(product.name, product.brand, product.config || '');
+        const variantId = Number(grid.querySelector(`[data-variant-select="${Number(button.dataset.chat)}"]`)?.value) || null;
+        const variant = product?.variants?.find(item => Number(item.id) === variantId) || product?.variants?.[0];
+        if(product) chatWA(product, variant);
       }));
       grid.querySelectorAll('[data-model-id]').forEach(button => button.addEventListener('click', () => showProductModel(button.dataset.modelSrc, button.dataset.modelName)));
     }
@@ -455,20 +516,38 @@
 
     document.getElementById('productModelDialog').addEventListener('close', () => document.getElementById('productModelViewer').removeAttribute('src'));
 
-    function chatWA(name, brand, config) {
-      const message = `Hi CCTech IT Solutions!%0AI'm interested in:%0A*${name}*%0ABrand: ${brand}%0AConfiguration: ${config || 'Please share available configuration.'}%0APlease share the latest price and availability.`;
-      window.open(`https://wa.me/${CCData.whatsapp}?text=${message}`, '_blank');
+    function chatWA(product, variant) {
+      const variantText = variant && variant.title !== 'Default Title' ? `\nOption: ${variant.title}` : '';
+      const sourceText = product.sourceUrl ? `\nSupplier listing: ${product.sourceUrl}` : '';
+      const availability = variant ? (variant.available ? 'In stock on supplier listing' : 'Out of stock on supplier listing') : '';
+      const message = `Hi CCTech IT Solutions!\nI'm interested in:\n${product.name}\nBrand: ${product.brand}\nConfiguration: ${product.config || 'Please share available configuration.'}${variantText}\nPrice shown: ${variant && variant.price > 0 ? `₹${formatRupees(variant.price)}` : Number(product.price) > 0 ? `₹${formatRupees(product.price)}` : 'Price on request'}${availability ? `\nSupplier stock: ${availability}` : ''}${sourceText}\nPlease share the latest price and availability.`;
+      window.open(`https://wa.me/${CCData.whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
     }
 
-    function addToCart(id) {
-      const product = items.find(p => p.id === id);
+    function addToCart(id, variantId) {
+      const product = items.find(p => Number(p.id) === Number(id));
       if(!product) return;
+      const variant = product.variants?.find(item => Number(item.id) === Number(variantId)) || product.variants?.[0];
+      const price = variant ? Number(variant.price) : Number(product.price || 0);
+      const variantTitle = variant && variant.title !== 'Default Title' ? ` — ${variant.title}` : '';
+      const cartProduct = {
+        ...product,
+        id: Number(variant?.id || product.id),
+        supplierProductId: product.source === 'silverline' ? Number(product.id) : undefined,
+        variantId: variant ? Number(variant.id) : undefined,
+        name: `${product.name}${variantTitle}`,
+        price,
+        priceOnRequest: product.source === 'silverline' && price <= 0,
+        supplierAvailable: variant ? Boolean(variant.available) : product.supplierAvailable,
+        selectedVariantTitle: variant?.title || '',
+        config: variantTitle ? variant.title : product.config
+      };
       let cart = JSON.parse(localStorage.getItem('cctech_cart')) || [];
-      const ex = cart.find(i => i.id === product.id);
-      if(ex) ex.qty++; else cart.push({...product, qty: 1});
+      const ex = cart.find(i => Number(i.id) === cartProduct.id);
+      if(ex) ex.qty++; else cart.push({...cartProduct, qty: 1});
       localStorage.setItem('cctech_cart', JSON.stringify(cart));
       updateCartCount();
-      alert(`✅ ${product.name} added to cart!`);
+      alert(`✅ ${cartProduct.name} added to cart!`);
     }
 
     function updateCartCount() {
