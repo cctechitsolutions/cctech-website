@@ -39,7 +39,7 @@
     @media(max-width:1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media(max-width:768px) { .header-wrap { flex-direction: column; text-align: center; } header { padding: .8rem 1rem; } nav { justify-content: center; gap: .25rem; } nav a { padding: .45rem .6rem; font-size: .9rem; } .hero { padding: 2.2rem 1rem; } .hero h1 { font-size: 2rem; } .container { padding: 1.25rem 1rem; } .grid { grid-template-columns: 1fr; gap: 1rem; } .card-body { padding: 1rem; } .filters { gap: .65rem; } .filter-select { width: 100%; min-height: 44px; } }
   </style>
-  <link rel="stylesheet" href="site-ui.css?v=1.1">
+  <link rel="stylesheet" href="site-ui.css?v=1.2">
 </head>
 <body>
   <div class="cc-topline"><div class="cc-topline-inner"><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bengaluru, Karnataka</span><span>Local expertise. Business ready. <a href="https://share.google/HofWDnhGpC6pYELFV" target="_blank" rel="noopener">Find us on Google <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></span></div></div>
@@ -95,6 +95,11 @@
         const categories = [...new Set(items.map(s => s.category))];
         document.getElementById('serviceFilter').innerHTML = '<option value="ALL">All Services</option>' + 
           categories.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
+        const requestedCategory = new URLSearchParams(window.location.search).get('category');
+        if (categories.includes(requestedCategory)) {
+          activeCategory = requestedCategory;
+          document.getElementById('serviceFilter').value = requestedCategory;
+        }
         
         renderServices();
       } catch(error) {
@@ -119,7 +124,7 @@
             <span class="category-tag">${escapeHtml(s.category)}</span>
             <h3>${escapeHtml(s.name)}</h3>
             <p>${escapeHtml(s.desc)}</p>
-            <div class="price">₹${Number(s.price || 0).toLocaleString()}</div>
+            <div class="price">${Number(s.price) > 0 ? `₹${Number(s.price).toLocaleString()}` : 'Assessment & terms on request'}</div>
             <button class="btn" type="button" data-book-service="${items.indexOf(s)}">
               <i class="fab fa-whatsapp"></i> Book Service
             </button>
@@ -133,7 +138,8 @@
     }
 
     function bookService(name, price, category) {
-      const message = `Hi CCTech IT Solutions! I want to book:\n${name}\nCategory: ${category}\nListed price: ₹${Number(price).toLocaleString()}\nPlease confirm availability and schedule.`;
+      const priceText = Number(price) > 0 ? `Listed price: ₹${Number(price).toLocaleString()}` : 'Please share the assessment process and all loan, interest, repayment, fee and device-release terms before I decide.';
+      const message = `Hi CCTech IT Solutions! I want to enquire about:\n${name}\nCategory: ${category}\n${priceText}\nPlease confirm the next steps.`;
       window.open(`https://wa.me/${CCData.whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     }
 
