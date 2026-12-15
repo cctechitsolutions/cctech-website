@@ -230,7 +230,7 @@
           </select>
         </div>
       </div>
-      <p class="catalog-note">Browse laptop and desktop families, assembled PC builds, and professional workstations from HP, ASUS, Lenovo, Acer and Dell. Prices are listing snapshots checked 15 Dec 2026; current price, configuration and stock may change. Ask CCTech to confirm the right configuration and current quote.</p>
+      <p class="catalog-note">Browse branded laptops, desktops, assembled PCs, workstations, servers and server parts. Supplier prices are indicative listings checked 15 Dec 2026; confirm current price, stock, configuration and compatibility with CCTech before ordering.</p>
       <p class="supplier-note hidden" id="supplierCatalogNote" role="status"></p>
       <div class="product-grid" id="productGrid"></div>
     </div>
@@ -245,6 +245,7 @@
   <script src="electronics-catalog.js?v=1.2"></script>
   <script src="computer-catalog.js?v=1.0"></script>
   <script src="workstation-catalog.js?v=1.0"></script>
+  <script src="server-catalog.js?v=1.0"></script>
   <script>
     console.log('Sales page loaded');
     console.log('CCData:', CCData);
@@ -313,7 +314,8 @@
         
         renderCategories();
         const requestedCategory = new URLSearchParams(window.location.search).get('category');
-        if (requestedCategory && categoriesContain(requestedCategory)) showProducts(requestedCategory);
+        const resolvedCategory = requestedCategory === 'Servers' ? 'Servers & Parts' : requestedCategory;
+        if (resolvedCategory && categoriesContain(resolvedCategory)) showProducts(resolvedCategory);
       } catch(error) {
         console.error('Initialization error:', error);
         showError('Error loading products: ' + error.message);
