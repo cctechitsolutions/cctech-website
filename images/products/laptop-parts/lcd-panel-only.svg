@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Laptop LCD panel only</title>
+  <desc id="desc">Illustration of a replacement LCD panel without its lid, bezel, cable or laptop chassis.</desc>
+  <rect width="900" height="620" rx="30" fill="#edf5f4"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="450" y="70" font-size="31" font-weight="700" fill="#173847">LCD PANEL ONLY</text>
+    <text x="450" y="105" font-size="18" fill="#52707a">Bare display panel · no lid, bezel or cable included</text>
+    <rect x="246" y="145" width="408" height="298" rx="10" fill="#143f50"/>
+    <rect x="261" y="160" width="378" height="268" rx="4" fill="#d7f0ed" stroke="#0b8f84" stroke-width="5"/>
+    <path d="M261 355h378v73H261z" fill="#b8ded9"/>
+    <path d="M261 400l145-150 73 73 42-43 118 148H261z" fill="#75c8bc" opacity=".72"/>
+    <circle cx="450" cy="450" r="8" fill="#ffb54a"/>
+    <rect x="405" y="457" width="90" height="16" rx="4" fill="#143f50"/>
+    <rect x="370" y="476" width="160" height="12" rx="6" fill="#143f50"/>
+    <text x="450" y="535" font-size="20" font-weight="700" fill="#173847">Illustration only · match panel ID and exact specifications</text>
+    <text x="450" y="566" font-size="16" fill="#52707a">Size · resolution · refresh rate · touch · pins · brackets · thickness</text>
+  </g>
+</svg>

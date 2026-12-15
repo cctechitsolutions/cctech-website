@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Laptop body panel guide</title>
+  <desc id="desc">Illustration identifying A lid, B display bezel, C palmrest and D bottom base panels.</desc>
+  <rect width="900" height="620" rx="30" fill="#edf5f4"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#173847">
+    <text x="450" y="62" font-size="30" font-weight="700">LAPTOP BODY PANELS</text>
+    <text x="450" y="96" font-size="17" fill="#52707a">Illustration only · confirm exact model and part number</text>
+    <g transform="translate(95 160)">
+      <rect x="0" y="0" width="300" height="185" rx="18" fill="#143f50"/>
+      <rect x="14" y="14" width="272" height="157" rx="10" fill="#d9e8e8" stroke="#0b8f84" stroke-width="5"/>
+      <circle cx="150" cy="180" r="4" fill="#8fe7d4"/>
+      <circle cx="38" cy="15" r="20" fill="#0b8f84"/><text x="38" y="23" font-size="23" font-weight="700" fill="white">A</text>
+      <text x="150" y="230" font-size="22" font-weight="700">A · DISPLAY LID</text>
+      <text x="150" y="257" font-size="16" fill="#52707a">Back cover / outer lid</text>
+    </g>
+    <g transform="translate(505 160)">
+      <rect x="0" y="0" width="300" height="185" rx="18" fill="#143f50"/>
+      <rect x="25" y="24" width="250" height="137" rx="8" fill="#d9e8e8" stroke="#0b8f84" stroke-width="12"/>
+      <circle cx="150" cy="13" r="4" fill="#8fe7d4"/>
+      <circle cx="38" cy="15" r="20" fill="#0b8f84"/><text x="38" y="23" font-size="23" font-weight="700" fill="white">B</text>
+      <text x="150" y="230" font-size="22" font-weight="700">B · DISPLAY BEZEL</text>
+      <text x="150" y="257" font-size="16" fill="#52707a">Inner screen frame</text>
+    </g>
+    <g transform="translate(95 420)">
+      <path d="M10 20h280l-24 105H34z" fill="#d9e8e8" stroke="#0b8f84" stroke-width="5"/>
+      <rect x="95" y="42" width="110" height="52" rx="8" fill="#b7d5d4"/>
+      <circle cx="38" cy="25" r="20" fill="#0b8f84"/><text x="38" y="33" font-size="23" font-weight="700" fill="white">C</text>
+      <text x="150" y="164" font-size="22" font-weight="700">C · PALMREST</text>
+      <text x="150" y="190" font-size="16" fill="#52707a">Keyboard deck / upper case</text>
+    </g>
+    <g transform="translate(505 420)">
+      <path d="M18 30h264l-22 94H40z" fill="#143f50" stroke="#0b8f84" stroke-width="5"/>
+      <path d="M42 53h216l-12 49H54z" fill="#1c5868"/>
+      <circle cx="38" cy="25" r="20" fill="#0b8f84"/><text x="38" y="33" font-size="23" font-weight="700" fill="white">D</text>
+      <text x="150" y="164" font-size="22" font-weight="700">D · BOTTOM BASE</text>
+      <text x="150" y="190" font-size="16" fill="#52707a">Lower case / base cover</text>
+    </g>
+  </g>
+</svg>

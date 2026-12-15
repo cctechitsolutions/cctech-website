@@ -18,3 +18,5 @@ The following generic part photographs are used as representative category image
 | `wifi-card.jpg` | MiniPCI Wi-Fi card — Alecv | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiniPCI_WiFi.jpg) | Public domain |
 
 Direct PC assembly video: [“A Person Building a PC” by Joshua Malic](https://www.pexels.com/video/a-person-building-a-pc-11537351/), streamed as an MP4 from Pexels under its free video license. The page shows one PC assembly; accompanying homepage copy describes it accurately.
+
+The catalog also includes two original CCTech vector illustrations: `lcd-panel-only.svg` shows a bare LCD panel (not an exact replacement part), and `body-panel-guide.svg` labels A/B/C/D panels and combined sets. Both are explanatory illustrations, not photographs or fitment guarantees.

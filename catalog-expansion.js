@@ -128,6 +128,44 @@
 
     product(229, 'Device-backed Loan Assessment', 'Device-backed Loan', 'Loan Assessment', 'CCTech', 0, 'DEVICE LOAN', 'Eligible devices can include laptops, desktops, workstations, servers, phones, tablets and other accepted electronics.', 'Request an in-person device and ownership assessment. Any amount, interest, repayment period, fees, custody and release terms are explained in writing for review before you decide.', 'images/categories/laptops-desktops/laptop.jpg')
   ];
+  // Current model families for enquiry-led spares. Exact assemblies vary by SKU,
+  // region, display option and service part number, so these are compatibility
+  // lookup listings rather than claims of stocked OEM inventory.
+  const currentLaptopFamilies = [
+    { brand: 'HP', model: 'OmniBook Ultra 14 (14-kd0000 / 14-kg0xxx)', url: 'https://support.hp.com/vn-en/document/ish_13887909-13887959-16' },
+    { brand: 'Dell', model: 'XPS 14 / XPS 16 (2026 generation)', url: 'https://www.dell.com/en-us/newsroom/announcements/dell-technologies-at-ces-2026' },
+    { brand: 'Lenovo', model: 'ThinkPad X1 Carbon Gen 14 Aura Edition', url: 'https://psref.lenovo.com/Product/ThinkPad/ThinkPad_X1_Carbon_Gen_14_Aura_Edition' },
+    { brand: 'Acer', model: 'Swift Air 14 (SFA14-I31)', url: 'https://www.acer.com/us-en/laptops/swift/swift-air-14-sfa14-i31' },
+    { brand: 'ASUS', model: 'Zenbook S14 (2026 UX5406)', url: 'https://press.asus.com/news/press-releases/zenbook-s14-2026/' },
+    { brand: 'Samsung', model: 'Galaxy Book6 Pro / Ultra', url: 'https://www.samsung.com/us/computers/galaxy-book/galaxy-book6-pro/' },
+    { brand: 'MSI', model: 'Stealth 16 AI+ B3W', url: 'https://us.msi.com/Laptop/Stealth-16-AI-Plus-B3WX/Specification' }
+  ];
+  const currentPartKinds = [
+    { label: 'Internal Keyboard', category: 'Keyboards', type: 'INTERNAL KEYBOARD', config: 'Built-in keyboard • layout, backlight, fingerprint key and ribbon vary by exact SKU' },
+    { label: 'Internal Battery', category: 'Batteries', type: 'INTERNAL BATTERY', config: 'Internal battery pack • voltage, capacity, connector and screw pattern must match' },
+    { label: 'LCD Display Panel Only', category: 'Display Screens', type: 'DISPLAY PANEL', config: 'Panel only, without lid/bezel • match panel ID, size, resolution, refresh, touch, pins and brackets' },
+    { label: 'Display Cable / eDP Harness', category: 'Display Cables', type: 'DISPLAY CABLE', config: 'Motherboard-to-panel harness • 30/40-pin and touch/non-touch variants; verify both ends and part code' },
+    { label: 'A Panel (Display Lid / Back Cover)', category: 'Body Panels', type: 'A PANEL', config: 'Outer display lid/back cover only • color, logo, antenna routing, camera opening and hinge mounts must match' },
+    { label: 'B Panel (Display Bezel)', category: 'Body Panels', type: 'B PANEL', config: 'Inner screen bezel/frame only • touch, camera, microphone, sensor and adhesive layout must match' },
+    { label: 'C Panel (Palmrest / Keyboard Deck)', category: 'Body Panels', type: 'C PANEL', config: 'Upper case/palmrest only • keyboard, touchpad, fingerprint reader and color variants must match' },
+    { label: 'D Panel (Bottom Base)', category: 'Body Panels', type: 'D PANEL', config: 'Bottom cover/lower case only • vents, feet, ports, screw locations and thermal layout must match' },
+    { label: 'AB Display Lid + Bezel Set', category: 'Body Panel Sets', type: 'AB PANEL SET', config: 'Combined A display lid/back cover + B bezel set • hinges, antenna and webcam cut-outs must match' },
+    { label: 'CD Palmrest + Bottom Base Set', category: 'Body Panel Sets', type: 'CD PANEL SET', config: 'Combined C palmrest/keyboard deck + D bottom base • keyboard, touchpad and port layout must match' }
+  ];
+  let currentPartId = 8001;
+  const currentPartListings = [];
+  currentLaptopFamilies.forEach(family => currentPartKinds.forEach(kind => {
+    const item = product(currentPartId++, `${family.brand} ${family.model} ${kind.label}`, accessories, kind.category, family.brand, 0, kind.type,
+      `${family.model} • ${kind.config}`, `Model-specific part lookup for ${family.model}. CCTech will verify the full model/SKU and original part code before confirming compatibility, supplier price and availability.`,
+      kind.type.includes('PANEL') || kind.type === 'LAPTOP BODY PANEL' ? 'images/products/laptop-parts/body-panel-guide.svg' : undefined);
+    item.priceOnRequest = true;
+    item.originalPrice = 0;
+    item.manufacturerUrl = family.url;
+    item.modelFamily = family.model;
+    currentPartListings.push(item);
+  }));
+  // Prepend these model-specific options so they appear ahead of older generic spares.
+  additions.splice(17, 0, ...currentPartListings);
   CCData.products.push(...additions);
   const existingComputerSubcategories = {
     20: 'Gaming Laptops', 21: 'Gaming Laptops', 22: 'Business Laptops', 23: 'Business Laptops', 24: 'Gaming Laptops',
@@ -218,7 +256,9 @@
   };
   CCData.products.filter(item => item.mainCategory === accessories).forEach(item => {
     const label = `${item.name} ${item.catalogSubCategory || ''}`.toUpperCase();
-    const namedPartImage = /FAN|COOLING/.test(label) ? partImages.fan
+    const namedPartImage = /\b[ABCD] PANEL\b|AB DISPLAY|CD PALMREST|BODY PANEL|PANEL SET/.test(label) ? 'images/products/laptop-parts/body-panel-guide.svg'
+      : /LCD DISPLAY PANEL ONLY/.test(label) ? 'images/products/laptop-parts/lcd-panel-only.svg'
+      : /FAN|COOLING/.test(label) ? partImages.fan
       : /BATTERY/.test(label) ? partImages.battery
       : /TOUCHPAD|TRACKPAD|PALMREST/.test(label) ? partImages.touchpad
       : /KEYBOARD/.test(label) ? partImages.keyboard
