@@ -5,7 +5,7 @@
   const systems = 'Laptops & Desktops';
   const workstations = 'Workstations';
   const servers = 'Servers';
-  const storage = 'Storage & Memory';
+  const storage = 'Storage, Memory & Graphics Cards';
   const cctv = 'CCTV Sales, Installation & Service';
   const ups = 'UPS Sales, Installation & Service';
   const imageByCategory = {
@@ -128,6 +128,203 @@
 
     product(229, 'Device-backed Loan Assessment', 'Device-backed Loan', 'Loan Assessment', 'CCTech', 0, 'DEVICE LOAN', 'Eligible devices can include laptops, desktops, workstations, servers, phones, tablets and other accepted electronics.', 'Request an in-person device and ownership assessment. Any amount, interest, repayment period, fees, custody and release terms are explained in writing for review before you decide.', 'images/categories/laptops-desktops/laptop.jpg')
   ];
+  const componentCatalog = [];
+  let componentId = 9001;
+  const priceReferences = {
+    storage: 'https://pcpricebox.in/category/storage',
+    memory: 'https://pcpricebox.in/category/ram',
+    graphics: 'https://pcpaisa.in/category/gpu'
+  };
+  const addModels = (brand, type, subCategory, image, manufacturerUrl, retailerUrl, models) => {
+    models.forEach(([model, config, price]) => {
+      const item = product(componentId++, model, storage, subCategory, brand, price, type, config,
+        `Popular ${brand} option. Listed price is an indicative India street-price reference checked 15 Dec 2026; verify live stock, exact SKU, warranty and fit before ordering.`, image);
+      item.manufacturerUrl = manufacturerUrl;
+      item.retailerUrl = retailerUrl;
+      item.modelFamily = model;
+      item.priceChecked = '2026-12-15';
+      componentCatalog.push(item);
+    });
+  };
+  const ssdModels = {
+    Samsung: {
+      maker: 'https://semiconductor.samsung.com/consumer-storage/internal-ssd/',
+      models: [
+        ['Samsung 9100 PRO 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 5.0 x4 • up to 14,700 MB/s read • heatsink optional', 26999],
+        ['Samsung 9100 PRO 2TB NVMe SSD', '2TB • M.2 2280 • PCIe 5.0 x4 • up to 14,700 MB/s read • heatsink optional', 50498],
+        ['Samsung 990 PRO 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • up to 7,450 MB/s read', 23400],
+        ['Samsung 990 EVO Plus 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 / 5.0 x2 • up to 7,250 MB/s read', 20849],
+        ['Samsung 870 EVO 1TB SATA SSD', '1TB • 2.5-inch SATA III • up to 560 MB/s read', 19634]
+      ]
+    },
+    WD: {
+      maker: 'https://www.westerndigital.com/products/internal-drives/wd-black-sn8100-nvme-ssd',
+      models: [
+        ['WD_BLACK SN8100 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 5.0 x4 • up to 14,900 MB/s read', 29999],
+        ['WD_BLACK SN850X 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • gaming/performance series', 21999],
+        ['WD_BLACK SN7100 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • laptop/desktop upgrade', 17349],
+        ['WD Blue SN580 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • mainstream client SSD', 14999],
+        ['WD_BLACK SN770 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • gaming and creator use', 16999]
+      ]
+    },
+    Kingston: {
+      maker: 'https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd',
+      models: [
+        ['Kingston FURY Renegade G5 2TB NVMe SSD', '2TB • M.2 2280 • PCIe 5.0 x4 • high-performance heatsink-ready', 37999],
+        ['Kingston KC3000 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • performance desktop/laptop SSD', 19999],
+        ['Kingston NV3 500GB NVMe SSD', '500GB • M.2 2280 • PCIe 4.0 x4 • compact upgrade', 10149],
+        ['Kingston NV3 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • up to 6,000 MB/s read', 15390],
+        ['Kingston NV3 2TB NVMe SSD', '2TB • M.2 2280 • PCIe 4.0 x4 • verify host and thermal support', 27399]
+      ]
+    },
+    Crucial: {
+      maker: 'https://www.crucial.com/ssd',
+      models: [
+        ['Crucial T705 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 5.0 x4 • heatsink/airflow recommended', 28999],
+        ['Crucial P510 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 5.0 x4 • performance client drive', 24999],
+        ['Crucial T500 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • up to 7,300 MB/s read', 18999],
+        ['Crucial E100 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • CT1000E100SSD8', 14753],
+        ['Crucial BX500 1TB SATA SSD', '1TB • 2.5-inch SATA III • 3D NAND • CT1000BX500SSD1', 10999]
+      ]
+    },
+    ADATA: {
+      maker: 'https://www.adata.com/us/xpg/solid-state-drive-gammix-s60',
+      models: [
+        ['ADATA XPG GAMMIX S70 Blade 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • included slim heatsink', 17299],
+        ['ADATA XPG GAMMIX S60 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • compact gaming/creator SSD', 14899],
+        ['ADATA LEGEND 960 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • heatsink included', 18985],
+        ['ADATA LEGEND 850 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • everyday performance', 13999],
+        ['ADATA Ultimate SU650 512GB SATA SSD', '512GB • 2.5-inch SATA III • 3D NAND', 6099]
+      ]
+    },
+    Seagate: {
+      maker: 'https://www.seagate.com/products/gaming-drives/pc-gaming/',
+      models: [
+        ['Seagate FireCuda 540 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 5.0 x4 • performance gaming drive', 22999],
+        ['Seagate FireCuda 530R 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • high-endurance series', 19999],
+        ['Seagate FireCuda 530 2TB NVMe SSD', '2TB • M.2 2280 • PCIe 4.0 x4 • heatsink options vary', 27999],
+        ['Seagate BarraCuda 2TB Desktop HDD', '2TB • 3.5-inch SATA • 7200 RPM class • desktop storage', 11499],
+        ['Seagate IronWolf 4TB NAS HDD', '4TB • 3.5-inch SATA • NAS workload-rated drive', 19999]
+      ]
+    }
+  };
+  Object.entries(ssdModels).forEach(([brand, range]) => addModels(brand, 'SSD / HDD', 'Internal SSDs & Hard Drives', 'images/catalog/storage-drive.jpg', range.maker, priceReferences.storage, range.models));
+
+  const memoryModels = {
+    Kingston: {
+      maker: 'https://www.kingston.com/en/memory/gaming/kingston-fury-beast-ddr5',
+      models: [
+        ['Kingston FURY Beast RGB 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • CL30 • desktop UDIMM', 19690],
+        ['Kingston FURY Beast 32GB DDR5-5600', '32GB • 1×32GB • DDR5-5600 • CL36 • desktop UDIMM', 54450],
+        ['Kingston FURY Beast 32GB DDR5-6000 Kit', '32GB • 2×16GB • DDR5-6000 • dual-channel kit', 56450],
+        ['Kingston FURY Renegade RGB 32GB DDR5-7200', '32GB • 2×16GB • DDR5-7200 • CL38 • XMP/EXPO board support required', 63999],
+        ['Kingston FURY Beast 16GB DDR4-3200', '16GB • 1×16GB • DDR4-3200 • desktop UDIMM', 11999]
+      ]
+    },
+    Corsair: {
+      maker: 'https://www.corsair.com/us/en/c/memory',
+      models: [
+        ['Corsair Vengeance 16GB DDR5-5200', '16GB • 1×16GB • DDR5-5200 • CL40 • desktop UDIMM', 24000],
+        ['Corsair Vengeance 32GB DDR5-5200', '32GB • 1×32GB • DDR5-5200 • CL40 • desktop UDIMM', 47700],
+        ['Corsair Vengeance 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • CL36 • desktop UDIMM', 25490],
+        ['Corsair Vengeance 32GB DDR5-6000 Kit', '32GB • 2×16GB • DDR5-6000 • CL36 • dual-channel', 56450],
+        ['Corsair Vengeance LPX 16GB DDR4-3200', '16GB • 1×16GB • DDR4-3200 • CL16 • desktop UDIMM', 11499]
+      ]
+    },
+    'G.Skill': {
+      maker: 'https://www.gskill.com/products/1/165/Desktop-Memory',
+      models: [
+        ['G.Skill Ripjaws V 16GB DDR4-3200', '16GB • 1×16GB • DDR4-3200 • CL16 • desktop UDIMM', 11499],
+        ['G.Skill Ripjaws S5 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • CL36 • low-profile UDIMM', 27450],
+        ['G.Skill Ripjaws S5 32GB DDR5-5200', '32GB • 1×32GB • DDR5-5200 • CL40 • desktop UDIMM', 47400],
+        ['G.Skill Ripjaws S5 32GB DDR5-6000', '32GB • 1×32GB • DDR5-6000 • CL36 • desktop UDIMM', 49700],
+        ['G.Skill Flare X5 32GB DDR5-6000 Kit', '32GB • 2×16GB • DDR5-6000 • AMD EXPO profile', 55800]
+      ]
+    },
+    ADATA: {
+      maker: 'https://www.xpg.com/us/xpg/DRAM-modules',
+      models: [
+        ['ADATA XPG Lancer Blade 16GB DDR5-5600', '16GB • 1×16GB • DDR5-5600 • desktop UDIMM', 24488],
+        ['ADATA XPG Lancer Blade RGB 32GB DDR5-6000', '32GB • 1×32GB • DDR5-6000 • CL30 • RGB UDIMM', 62000],
+        ['ADATA XPG Lancer RGB 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • RGB desktop UDIMM', 28500],
+        ['ADATA Premier 16GB DDR4-3200', '16GB • 1×16GB • DDR4-3200 • desktop UDIMM', 10699],
+        ['ADATA Premier 8GB DDR4-3200', '8GB • 1×8GB • DDR4-3200 • desktop UDIMM', 4999]
+      ]
+    },
+    Crucial: {
+      maker: 'https://www.crucial.com/memory',
+      models: [
+        ['Crucial Pro 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • CL36 • desktop UDIMM', 28250],
+        ['Crucial Pro 32GB DDR5-6000 Kit', '32GB • 2×16GB • DDR5-6000 • CL36 • desktop UDIMM', 54999],
+        ['Crucial Pro 32GB DDR5-5600', '32GB • 1×32GB • DDR5-5600 • desktop UDIMM', 52499],
+        ['Crucial 16GB DDR5-5600 SODIMM', '16GB • 1×16GB • DDR5-5600 • 262-pin laptop SODIMM', 15999],
+        ['Crucial 16GB DDR4-3200 SODIMM', '16GB • 1×16GB • DDR4-3200 • 260-pin laptop SODIMM', 11999]
+      ]
+    },
+    TeamGroup: {
+      maker: 'https://www.teamgroupinc.com/en/product/desktop-memory/',
+      models: [
+        ['TeamGroup T-Force Vulcan 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • desktop UDIMM', 23800],
+        ['TeamGroup T-Force Vulcan 32GB DDR5-6000 Kit', '32GB • 2×16GB • DDR5-6000 • dual-channel kit', 52999],
+        ['TeamGroup T-Force Delta RGB 32GB DDR5-6000', '32GB • 2×16GB • DDR5-6000 • RGB • XMP/EXPO profiles', 58999],
+        ['TeamGroup T-Create Expert 32GB DDR5-6000', '32GB • 2×16GB • DDR5-6000 • creator workstation kit', 55999],
+        ['TeamGroup Elite 16GB DDR4-3200', '16GB • 1×16GB • DDR4-3200 • desktop UDIMM', 10999]
+      ]
+    }
+  };
+  Object.entries(memoryModels).forEach(([brand, range]) => addModels(brand, 'DESKTOP / LAPTOP MEMORY', 'Laptop & Desktop Memory', 'images/catalog/memory-module.jpg', range.maker, priceReferences.memory, range.models));
+
+  const gpuPrices = {
+    nvidia: [44999, 54999, 105999, 107999, 155000],
+    amd: [49999, 62999, 89999, 114000, 123900]
+  };
+  const nvidiaCards = [
+    ['RTX 5050 8GB GDDR6', '8GB GDDR6 • PCIe 5.0 • 550W PSU class • 1080p gaming/creator entry', 0],
+    ['RTX 5060 8GB GDDR7', '8GB GDDR7 • PCIe 5.0 • 550W PSU class • 1080p high-refresh', 1],
+    ['RTX 5060 Ti 16GB GDDR7', '16GB GDDR7 • PCIe 5.0 • 650W PSU class • 1440p and creator workloads', 2],
+    ['RTX 5070 12GB GDDR7', '12GB GDDR7 • PCIe 5.0 • 650W PSU class • 1440p gaming', 3],
+    ['RTX 5070 Ti 16GB GDDR7', '16GB GDDR7 • PCIe 5.0 • 750W PSU class • high-end 1440p/4K', 4]
+  ];
+  const gpuManufacturers = {
+    ASUS: 'https://www.asus.com/motherboards-components/graphics-cards/all-series/',
+    MSI: 'https://www.msi.com/Graphics-Cards',
+    Gigabyte: 'https://www.gigabyte.com/Graphics-Card',
+    Zotac: 'https://www.zotac.com/us/product/graphics_card',
+    Inno3D: 'https://www.inno3d.com/',
+    PNY: 'https://www.pny.com/geforce',
+    GALAX: 'https://www.galax.com/en/graphics-card.html'
+  };
+  const nvidiaBrandNames = {
+    ASUS: ['DUAL RTX 5050', 'DUAL RTX 5060', 'DUAL RTX 5060 Ti OC', 'PRIME RTX 5070', 'TUF Gaming RTX 5070 Ti'],
+    MSI: ['VENTUS RTX 5050', 'VENTUS 2X RTX 5060', 'VENTUS 2X RTX 5060 Ti 16G', 'SHADOW 2X RTX 5070', 'VENTUS RTX 5070 Ti'],
+    Gigabyte: ['WINDFORCE RTX 5050', 'WINDFORCE MAX RTX 5060', 'EAGLE MAX RTX 5060 Ti 16G', 'EAGLE RTX 5070', 'WINDFORCE RTX 5070 Ti'],
+    Zotac: ['GAMING RTX 5050 Twin Edge', 'GAMING RTX 5060 Twin Edge OC', 'GAMING RTX 5060 Ti AMP 16GB', 'GAMING RTX 5070 Twin Edge', 'GAMING RTX 5070 Ti Solid Core'],
+    Inno3D: ['RTX 5050 Twin X2', 'RTX 5060 Twin X2', 'RTX 5060 Ti 16GB Twin X2', 'RTX 5070 Twin X2', 'RTX 5070 Ti X3'],
+    PNY: ['GeForce RTX 5050 VERTO', 'GeForce RTX 5060 VERTO', 'GeForce RTX 5060 Ti OC 16GB', 'GeForce RTX 5070 OC 12GB', 'GeForce RTX 5070 Ti OC 16GB'],
+    GALAX: ['GeForce RTX 5050 1-Click OC', 'GeForce RTX 5060 1-Click OC', 'GeForce RTX 5060 Ti 16GB 1-Click OC', 'GeForce RTX 5070 1-Click OC', 'GeForce RTX 5070 Ti 1-Click OC']
+  };
+  Object.entries(nvidiaBrandNames).forEach(([brand, names]) => addModels(brand, 'GRAPHICS CARD', 'NVIDIA Graphics Cards', 'images/catalog/graphics-card-guide.svg', gpuManufacturers[brand], priceReferences.graphics,
+    nvidiaCards.map(([chip, config, index], i) => [`${brand} ${names[i]}`, `${chip} • ${config}`, Math.round(gpuPrices.nvidia[index] * (1 + i * 0.012))])));
+
+  const amdCards = [
+    ['Radeon RX 9060 XT 8GB GDDR6', '8GB GDDR6 • PCIe 5.0 • 450W PSU class • 1080p/1440p entry', 0],
+    ['Radeon RX 9060 XT 16GB GDDR6', '16GB GDDR6 • PCIe 5.0 • 550W PSU class • higher texture/creator headroom', 1],
+    ['Radeon RX 9070 16GB GDDR6', '16GB GDDR6 • PCIe 5.0 • 650W PSU class • 1440p gaming', 2],
+    ['Radeon RX 9070 XT 16GB GDDR6', '16GB GDDR6 • PCIe 5.0 • 750W PSU class • high-end 1440p/4K', 3],
+    ['Radeon RX 9070 XT OC 16GB GDDR6', '16GB GDDR6 • factory-overclocked partner edition • PSU and case fit vary', 4]
+  ];
+  const amdBrandNames = {
+    Sapphire: ['PULSE RX 9060 XT 8GB', 'PULSE RX 9060 XT 16GB', 'PURE RX 9070 16GB', 'PULSE RX 9070 XT 16GB', 'NITRO+ RX 9070 XT OC 16GB'],
+    PowerColor: ['FIGHTER RX 9060 XT 8GB', 'REAPER RX 9060 XT 16GB', 'HELLHOUND RX 9070 16GB', 'HELLHOUND RX 9070 XT 16GB', 'RED DEVIL RX 9070 XT OC 16GB'],
+    ASRock: ['CHALLENGER RX 9060 XT 8GB', 'STEEL LEGEND RX 9060 XT 16GB', 'CHALLENGER RX 9070 16GB', 'STEEL LEGEND RX 9070 XT 16GB', 'TAICHI RX 9070 XT OC 16GB']
+  };
+  const amdManufacturer = {
+    Sapphire: 'https://www.sapphiretech.com/en/consumer',
+    PowerColor: 'https://www.powercolor.com/',
+    ASRock: 'https://www.asrock.com/Graphics-Card/'
+  };
+  Object.entries(amdBrandNames).forEach(([brand, names]) => addModels(brand, 'GRAPHICS CARD', 'AMD Radeon Graphics Cards', 'images/catalog/graphics-card-guide.svg', amdManufacturer[brand], priceReferences.graphics,
+    amdCards.map(([chip, config, index], i) => [`${brand} ${names[i]}`, `${chip} • ${config}`, Math.round(gpuPrices.amd[index] * (1 + i * 0.01))])));
   // Current model families for enquiry-led spares. Exact assemblies vary by SKU,
   // region, display option and service part number, so these are compatibility
   // lookup listings rather than claims of stocked OEM inventory.
@@ -166,7 +363,24 @@
   }));
   // Prepend these model-specific options so they appear ahead of older generic spares.
   additions.splice(17, 0, ...currentPartListings);
-  CCData.products.push(...additions);
+  const replacedStorageIds = new Set([...Array.from({ length: 14 }, (_, index) => 59 + index), ...Array.from({ length: 12 }, (_, index) => 195 + index)]);
+  CCData.products = CCData.products.filter(item => !replacedStorageIds.has(Number(item.id)));
+  CCData.products.forEach(item => {
+    if (item.mainCategory === 'Storage & Memory') item.mainCategory = item.subCategory = storage;
+  });
+  const storageCategory = CCData.categories.find(category => category.name === 'Storage & Memory');
+  if (storageCategory) {
+    storageCategory.name = storage;
+    storageCategory.description = 'Compare SSDs, hard drives, laptop and desktop memory, and graphics cards by model, configuration and current India price reference.';
+  }
+  if (CCData.categoryImages) {
+    CCData.categoryImages[storage] = CCData.categoryImages[storage] || CCData.categoryImages['Storage & Memory'] || imageByCategory[storage];
+    delete CCData.categoryImages['Storage & Memory'];
+  }
+  for (let index = additions.length - 1; index >= 0; index--) {
+    if (replacedStorageIds.has(Number(additions[index].id))) additions.splice(index, 1);
+  }
+  CCData.products.push(...additions, ...componentCatalog);
   const existingComputerSubcategories = {
     20: 'Gaming Laptops', 21: 'Gaming Laptops', 22: 'Business Laptops', 23: 'Business Laptops', 24: 'Gaming Laptops',
     25: 'Business Desktops', 26: 'Business Desktops', 27: 'Gaming Desktops', 28: 'Gaming Desktops',
@@ -279,5 +493,5 @@
     description: 'Request an assessment using an eligible laptop, computer, server, phone, tablet or other accepted device as collateral'
   });
   CCData.services = CCData.services.filter(service => service.id !== 7);
-  CCData.version = '12.0';
+  CCData.version = '13.0';
 })();

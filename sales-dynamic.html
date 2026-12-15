@@ -240,8 +240,8 @@
     <div class="model-dialog-head"><div><h2 id="productModelTitle">Product in 3D</h2><p id="productModelStatus" role="status">Loading…</p></div><button type="button" class="model-dialog-close" aria-label="Close 3D viewer" onclick="document.getElementById('productModelDialog').close()">×</button></div>
     <model-viewer id="productModelViewer" camera-controls touch-action="pan-y" shadow-intensity="1" auto-rotate></model-viewer>
   </dialog>
-  <script src="database.js?v=10.1"></script>
-  <script src="catalog-expansion.js?v=1.3"></script>
+  <script src="database.js?v=10.2"></script>
+  <script src="catalog-expansion.js?v=1.4"></script>
   <script src="electronics-catalog.js?v=1.2"></script>
   <script src="computer-catalog.js?v=1.0"></script>
   <script src="workstation-catalog.js?v=1.0"></script>
@@ -314,7 +314,9 @@
         
         renderCategories();
         const requestedCategory = new URLSearchParams(window.location.search).get('category');
-        const resolvedCategory = requestedCategory === 'Servers' ? 'Servers & Parts' : requestedCategory;
+        const resolvedCategory = requestedCategory === 'Servers' ? 'Servers & Parts'
+          : requestedCategory === 'Storage & Memory' ? 'Storage, Memory & Graphics Cards'
+          : requestedCategory;
         if (resolvedCategory && categoriesContain(resolvedCategory)) showProducts(resolvedCategory);
       } catch(error) {
         console.error('Initialization error:', error);
@@ -419,6 +421,8 @@
       if (!note) return;
       note.textContent = category === 'Laptop Accessories'
         ? 'Start with current HP, Dell, Lenovo, Acer, ASUS, Samsung and MSI model families. Find keyboards, batteries, LCD panels only, display cables, and individual A/B/C/D body panels or AB/CD sets. Ask us to confirm your exact model/SKU, panel ID, connector, part number, price and availability.'
+        : category === 'Storage, Memory & Graphics Cards'
+          ? 'Browse five model/configuration options per listed brand across SSDs and hard drives, laptop and desktop RAM, NVIDIA GeForce and AMD Radeon graphics cards. Prices are indicative India retailer references checked 15 Dec 2026; confirm current stock, exact SKU, compatibility and price before ordering.'
         : 'Browse branded laptops, desktops, assembled PCs, workstations, servers and server parts. Supplier prices are indicative listings checked 15 Dec 2026; confirm current price, stock, configuration and compatibility with CCTech before ordering.';
     }
 
@@ -537,6 +541,7 @@
             ${p.config ? `<p><strong>Config:</strong> ${esc(p.config)}</p>` : ''}
             <p>${esc(p.desc)}</p>
             ${p.manufacturerUrl ? `<a class="manufacturer-link" href="${esc(p.manufacturerUrl)}" target="_blank" rel="noopener noreferrer">Manufacturer listing <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
+            ${p.retailerUrl ? `<a class="manufacturer-link" href="${esc(p.retailerUrl)}" target="_blank" rel="noopener noreferrer">India price reference <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
             ${p.source === 'catalog' && p.variants?.length > 1 ? `<div class="variant-picker"><label for="variant-${Number(p.id)}">Options</label><select class="variant-select" id="variant-${Number(p.id)}" data-variant-select="${Number(p.id)}">${p.variants.map((variant, index) => `<option value="${Number(variant.id)}" data-price="${Number(variant.price)}" data-available="${variant.available ? 'true' : 'false'}" ${index === 0 ? 'selected' : ''}>${esc(variant.title)} · ${variant.price > 0 ? `₹${formatRupees(variant.price)}` : 'Price on request'}${variant.available ? '' : ' · Out of stock'}</option>`).join('')}</select></div>` : ''}
             ${p.type === 'DEVICE LOAN' ? '<div class="price">Assessment & terms on request</div><div class="btn-group"><button class="btn btn-chat" data-loan-assessment><i class="fab fa-whatsapp"></i> Request Loan Assessment</button></div>' : `
               <div class="price">${p.priceOnRequest || (p.source === 'catalog' && Number(p.price) <= 0) ? 'Price on request' : `₹${formatRupees(p.price || 0)}`} <small data-price-type="${Number(p.id)}">${esc(p.type || '')}</small></div>

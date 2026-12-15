@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Graphics card illustration</title>
+  <desc id="desc">Illustration of a multi-fan discrete graphics card for desktop computers.</desc>
+  <defs><linearGradient id="card" x1="0" x2="1"><stop stop-color="#15394d"/><stop offset="1" stop-color="#255f70"/></linearGradient></defs>
+  <rect width="900" height="620" rx="30" fill="#edf5f4"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="450" y="66" font-size="31" font-weight="700" fill="#173847">DESKTOP GRAPHICS CARD</text>
+    <text x="450" y="102" font-size="18" fill="#52707a">Representative illustration · exact cooler and dimensions vary by model</text>
+    <g transform="translate(125 174) rotate(-4 330 155)">
+      <rect x="10" y="15" width="625" height="258" rx="24" fill="url(#card)" stroke="#0b8f84" stroke-width="8"/>
+      <rect x="610" y="75" width="54" height="145" rx="8" fill="#c3a86c"/>
+      <rect x="82" y="246" width="415" height="29" rx="4" fill="#a89162"/>
+      <g fill="#15303e" stroke="#71c9bb" stroke-width="8">
+        <circle cx="175" cy="145" r="78"/><circle cx="340" cy="145" r="78"/><circle cx="505" cy="145" r="78"/>
+      </g>
+      <g fill="#70caba">
+        <path d="M175 83l14 45 38 18-39 10-13 44-12-44-40-10 39-18z"/>
+        <path d="M340 83l14 45 38 18-39 10-13 44-12-44-40-10 39-18z"/>
+        <path d="M505 83l14 45 38 18-39 10-13 44-12-44-40-10 39-18z"/>
+      </g>
+      <rect x="42" y="36" width="28" height="12" rx="6" fill="#d4e9e7" opacity=".75"/>
+      <rect x="87" y="36" width="28" height="12" rx="6" fill="#d4e9e7" opacity=".75"/>
+      <rect x="132" y="36" width="28" height="12" rx="6" fill="#d4e9e7" opacity=".75"/>
+    </g>
+    <text x="450" y="520" font-size="20" font-weight="700" fill="#173847">Check GPU clearance, PCIe power leads, PSU wattage and motherboard slot</text>
+    <text x="450" y="552" font-size="16" fill="#52707a">Illustration only · use manufacturer page for the exact product dimensions</text>
+  </g>
+</svg>
