@@ -241,8 +241,8 @@
     <model-viewer id="productModelViewer" camera-controls touch-action="pan-y" shadow-intensity="1" auto-rotate></model-viewer>
   </dialog>
   <script src="database.js?v=10.3"></script>
-  <script src="catalog-expansion.js?v=1.5"></script>
-  <script src="electronics-catalog.js?v=1.2"></script>
+  <script src="catalog-expansion.js?v=1.6"></script>
+  <script src="electronics-catalog.js?v=1.4"></script>
   <script src="computer-catalog.js?v=1.0"></script>
   <script src="workstation-catalog.js?v=1.0"></script>
   <script src="server-catalog.js?v=1.0"></script>
@@ -258,6 +258,21 @@
     let electronicsCatalogMode = 'unavailable';
     let electronicsCatalogRetrievedAt = '';
     let catalogSearchQuery = '';
+    const unusableCatalogPhotos = new Set([
+      'MD Gaming Pre-Build PC I', 'MD WarriorX 01 Pre-Built PC', 'MD Gaming Pre-Built PC II',
+      'MD HorizonX-02 Pre-Built PC', 'MD War Hammer Pre-Built PC III',
+      'CP PLUS 4-channel 2MP CCTV Starter Kit', 'Vertiv Liebert Online UPS 2kVA',
+      'Supermicro SuperServer SYS-510T-MR 1U', 'Supermicro SuperServer SYS-621C-TN12R 2U',
+      'Supermicro SuperServer SYS-620U-TNR 2U', 'Supermicro SuperServer SYS-220U-MTNR 2U',
+      'Supermicro SuperServer SYS-621E-TR12L 2U', 'QNAP QXG-10G2SF-NXE Dual-Port 10GbE SFP+ NIC',
+      'HPE MR408i-o Gen11 4GB Cache RAID Controller', 'Honeywell 1U 24-Port Fiber/Network Patch Panel',
+      'HPE ProLiant Gen11 2U Ball-Bearing Rail Kit', 'Broadcom MegaRAID 9560-16i 12Gb/s SAS RAID Controller',
+      'Dell PowerEdge 2.5-inch Hot-Swap Drive Caddy', 'Supermicro 2U Redundant 1200W Titanium Hot-Swap PSU',
+      'APC NetShelter 24U Server Rack Enclosure', 'D-Link OM3 LC–SC Duplex Fiber Patch Cord 3m'
+    ]);
+    function hasCatalogPhoto(product) {
+      return Boolean(product?.image) && !String(product.image).startsWith('data:image/svg+xml') && !unusableCatalogPhotos.has(product.name);
+    }
 
     function svgDataUri(label, bgColor, accentColor) {
       const svg = `
@@ -292,12 +307,12 @@
         if(!CCData || !CCData.products) {
           throw new Error('Database not loaded properly');
         }
-        items = CCData.products;
+        items = CCData.products.filter(hasCatalogPhoto);
         try {
           if (typeof window.loadElectronicsCatalog !== 'function') throw new Error('Electronics catalog loader is unavailable');
           const catalog = await window.loadElectronicsCatalog();
-          const localProducts = CCData.products.filter(product => !(product.brand === 'Raspberry Pi' && product.subCategory === 'Raspberry Pi & Accessories'));
-          items = localProducts.concat(catalog.products);
+          const localProducts = CCData.products.filter(product => hasCatalogPhoto(product) && !(product.brand === 'Raspberry Pi' && product.subCategory === 'Raspberry Pi & Accessories'));
+          items = localProducts.concat(catalog.products.filter(hasCatalogPhoto));
           electronicsCatalogMode = catalog.mode || 'live';
           electronicsCatalogRetrievedAt = catalog.retrievedAt || '';
           console.log('Loaded', catalog.products.length, 'electronics products');
@@ -529,7 +544,7 @@
       }
       grid.innerHTML = list.map(p => `
         <div class="product-card">
-          <div class="product-image"><img src="${esc(p.image || CCData.categoryImages?.default || defaultProductImage)}" onerror="this.src='${defaultProductImage}'" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>
+          <div class="product-image"><img src="${esc(p.image)}" onerror="this.closest('.product-card')?.remove()" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>
           <div class="product-body">
             <div class="tags">
               <span class="tag tag-brand">${esc(p.brand)}</span>
@@ -689,7 +704,7 @@
       updateCartCount(); init();
     }
   </script>
-  <script src="site-shell.js?v=1.1"></script>
+  <script src="site-shell.js?v=1.2"></script>
   <script src="page-backdrop.js?v=1.0"></script>
 </body>
 </html>

@@ -118,16 +118,27 @@
 
     product(220, 'CP PLUS 4-channel 2MP CCTV Starter Kit', cctv, 'CCTV Kits', 'CP PLUS', 18999, 'CCTV KIT', '4 cameras • recorder • HDD/cabling selected for site', 'Home and small-shop package; final scope follows a site survey.'),
     product(221, 'Hikvision 4-channel IP CCTV Kit', cctv, 'CCTV Kits', 'Hikvision', 21999, 'IP CCTV KIT', '4 IP cameras • PoE NVR • storage/cabling vary by site', 'Network camera package for homes, offices and shops.'),
-    product(222, 'CP PLUS 2MP IP Dome Camera', cctv, 'IP Cameras', 'CP PLUS', 2299, 'IP DOME CAMERA', '2MP • indoor dome • IR/night vision options', 'Indoor IP camera option for office, retail and home use.'),
+    product(222, 'CP PLUS CP-UNC-DA21L3C-Q 2MP IP Dome Camera', cctv, 'IP Cameras', 'CP PLUS', 2299, 'IP DOME CAMERA', '2MP • indoor dome • exact CP-UNC-DA21L3C-Q model', 'Indoor IP camera option for office, retail and home use.'),
     product(223, 'Hikvision 2MP ColorVu Bullet Camera', cctv, 'IP Cameras', 'Hikvision', 3299, 'IP BULLET CAMERA', '2MP • outdoor • low-light color options • weather ratings vary', 'Outdoor camera option for entrances and perimeter coverage.'),
-    product(224, 'APC Easy UPS Online 1kVA', ups, 'Online UPS', 'APC', 26999, 'ONLINE UPS', '1kVA • double conversion • 230V • runtime depends on battery', 'Continuous power protection for servers and critical workstations.'),
+    product(224, 'APC Easy UPS On-Line SRV1KI 1000VA', ups, 'Online UPS', 'APC', 109800, 'ONLINE UPS', 'SRV1KI • 1000VA/800W • double-conversion • 230V • tower', 'Online tower UPS for servers and critical workstations.'),
     product(225, 'Vertiv Liebert Online UPS 2kVA', ups, 'Online UPS', 'Vertiv', 49999, 'ONLINE UPS', '2kVA • double conversion • external battery options', 'Online UPS for server rooms and sensitive business equipment.'),
-    product(226, 'Luminous Pure Sine Wave Home UPS', ups, 'Home UPS', 'Luminous', 7499, 'HOME UPS', '900VA class • battery configured separately', 'Home and small-office backup inverter option.'),
-    product(227, 'APC UPS Replacement Battery Cartridge', ups, 'UPS Batteries', 'APC', 7999, 'UPS BATTERY CARTRIDGE', 'Model-specific battery cartridge • UPS model code required', 'Replacement battery sourcing for compatible APC UPS models.'),
-    product(228, 'Microtek 12V 150Ah Tubular Battery', ups, 'UPS Batteries', 'Microtek', 16999, 'TUBULAR BATTERY', '12V • 150Ah class • model and warranty vary', 'Longer-runtime battery option for supported home UPS systems.'),
+    product(226, 'Luminous Zelio WiFi 1700 1500VA Home UPS', ups, 'Home UPS', 'Luminous', 8735, 'HOME UPS', '1500VA • 1260W • 24V battery system • pure sine wave', 'Home and small-office backup inverter with status display and Wi-Fi.'),
+    product(227, 'APC RBC2 7Ah 12V Replacement Battery Cartridge', ups, 'UPS Batteries', 'APC', 4677, 'UPS BATTERY CARTRIDGE', 'RBC2 • 7Ah • 12V VRLA • verify UPS compatibility before order', 'Replacement battery cartridge for compatible APC Back-UPS models.'),
+    product(228, 'Microtek MTK1503624TT 12V 150Ah Dura Strong Battery', ups, 'UPS Batteries', 'Microtek', 15359, 'TALL TUBULAR BATTERY', 'MTK1503624TT • 12V • 150Ah • Dura Strong • tall tubular', 'Tall tubular inverter battery for supported home and office UPS systems.'),
 
     product(229, 'Device-backed Loan Assessment', 'Device-backed Loan', 'Loan Assessment', 'CCTech', 0, 'DEVICE LOAN', 'Eligible devices can include laptops, desktops, workstations, servers, phones, tablets and other accepted electronics.', 'Request an in-person device and ownership assessment. Any amount, interest, repayment period, fees, custody and release terms are explained in writing for review before you decide.', 'images/categories/laptops-desktops/laptop.jpg')
   ];
+  const imageOverrides = {
+    222: ['images/catalog/power-security/cp-plus-cp-unc-da21l3c-q.png', 'https://cpplusworld.com/cp-unc-da21l3c-q'],
+    224: ['images/catalog/power-security/apc-srv1ki.jpg', 'https://www.se.com/in/en/product/SRV1KI/apc-easy-ups-online-1000va-800w-tower-230v-3x-iec-c13-outlets-intelligent-card-slot-lcd/'],
+    226: ['images/catalog/power-security/luminous-zelio-1700.jpg', 'https://www.luminousindia.com/home-inverters/zelio-1700'],
+    227: ['images/catalog/power-security/apc-rbc2.jpg', 'https://www.se.com/in/en/product/RBC2/apc-replacement-battery-cartridge-valve-regulated-leadacid-battery-7ah-12vdc-2year-warranty/'],
+    228: ['images/catalog/power-security/microtek-mtk1503624tt.webp', 'https://www.microtek.in/product/power-backup-solutions/inverter-battery']
+  };
+  additions.forEach(item => {
+    const override = imageOverrides[item.id];
+    if (override) { item.image = override[0]; item.manufacturerUrl = override[1]; }
+  });
   const componentCatalog = [];
   let componentId = 9001;
   const priceReferences = {

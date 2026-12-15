@@ -1,5 +1,5 @@
 (() => {
-  const CATALOG_URL = 'https://www.silverlineelectronics.in/products.json?limit=250';
+  const CATALOG_URL = 'catalog-data/electronics-products.json';
   const electronicsCategory = 'Electronics';
   const raspberryPiCategory = 'Raspberry Pi & Accessories';
 
@@ -39,7 +39,7 @@
       mainCategory: electronicsCategory,
       subCategory: raspberryPiCategory,
       catalogSubCategory: type,
-      brand: /raspberry\s*pi/i.test(cleanText(product.title)) || rawVendor.toLowerCase() === 'silverlineindia' ? 'Raspberry Pi' : rawVendor || 'Raspberry Pi',
+      brand: /raspberry\s*pi/i.test(cleanText(product.title)) ? 'Raspberry Pi' : rawVendor || 'Raspberry Pi',
       condition: 'NEW',
       type,
       config,

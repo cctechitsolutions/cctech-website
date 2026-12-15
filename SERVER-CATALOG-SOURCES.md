@@ -20,3 +20,7 @@ Research checked 15 December 2026. Product specifications and model names were c
 ## Price handling
 
 Supplier prices are reference snapshots rather than CCTech-committed selling prices. Server listings refer to supplier configurations that may differ in CPU, memory, drives, warranty, and included rails. Parts with no dependable public India price are shown as “Get latest price.”
+
+## Image availability note
+
+The five documented Supermicro system references remain in the research notes, but the sales page hides them while their image URLs fail to load. Several individual part listings are also hidden for missing, blocked, or mismatched photos. The visible catalog retains only entries with usable product images.

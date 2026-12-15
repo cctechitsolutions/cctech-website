@@ -16,3 +16,7 @@ Five configurations and their listed prices are from MD Computers' pre-built PC 
 
 - Gaming Pre-Built PCs: https://mdcomputers.in/build_your_pc/select_custom_pc/gaming-pc/catalog/merchandise
 - Individual build links are recorded with each item in `workstation-catalog.js`.
+
+## Image availability note
+
+The five MD Computers pre-built PC references remain in the source research, but the sales page hides them while their product image URLs return access errors. A suitable working photo is required before they appear in the customer catalog.
