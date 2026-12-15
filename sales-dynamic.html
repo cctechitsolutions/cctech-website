@@ -82,6 +82,8 @@
     .product-body p { color: #666; font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.5; }
     .price { font-size: 1.8rem; color: #ff9800; font-weight: 700; margin: 0.8rem 0; }
     .price small { font-size: 0.9rem; color: #999; font-weight: normal; }
+    .manufacturer-link { display:inline-block; margin:.1rem 0 .45rem; color:#007f7a; font-size:.88rem; font-weight:600; }
+    .manufacturer-link:hover { text-decoration:underline; }
     .variant-picker { margin: .9rem 0; }
     .variant-picker label { display:block; color:#aab9c5; font-size:.82rem; font-weight:600; margin-bottom:.35rem; }
     .variant-select { width:100%; padding:.65rem .75rem; color:#f5f8fb; background:#101d2b; border:1px solid #ffffff24; border-radius:8px; }
@@ -228,7 +230,7 @@
           </select>
         </div>
       </div>
-      <p class="catalog-note">Prices and product photos are representative. Availability, exact price, specifications and part compatibility can vary by stock and device model. Please confirm the exact part number with CCTech before ordering.</p>
+      <p class="catalog-note">Browse popular laptop and desktop families from HP, ASUS, Lenovo, Acer and Dell. Prices are manufacturer listing snapshots checked 15 Dec 2026; current price, configuration and stock may change. Select “Manufacturer listing” to check the brand page, or ask CCTech for the latest quote.</p>
       <p class="supplier-note hidden" id="supplierCatalogNote" role="status"></p>
       <div class="product-grid" id="productGrid"></div>
     </div>
@@ -241,6 +243,7 @@
   <script src="database.js?v=10.1"></script>
   <script src="catalog-expansion.js?v=1.1"></script>
   <script src="electronics-catalog.js?v=1.2"></script>
+  <script src="computer-catalog.js?v=1.0"></script>
   <script>
     console.log('Sales page loaded');
     console.log('CCData:', CCData);
@@ -473,9 +476,10 @@
             <h3>${esc(p.name)}</h3>
             ${p.config ? `<p><strong>Config:</strong> ${esc(p.config)}</p>` : ''}
             <p>${esc(p.desc)}</p>
+            ${p.manufacturerUrl ? `<a class="manufacturer-link" href="${esc(p.manufacturerUrl)}" target="_blank" rel="noopener noreferrer">Manufacturer listing <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
             ${p.source === 'catalog' && p.variants?.length > 1 ? `<div class="variant-picker"><label for="variant-${Number(p.id)}">Options</label><select class="variant-select" id="variant-${Number(p.id)}" data-variant-select="${Number(p.id)}">${p.variants.map((variant, index) => `<option value="${Number(variant.id)}" data-price="${Number(variant.price)}" data-available="${variant.available ? 'true' : 'false'}" ${index === 0 ? 'selected' : ''}>${esc(variant.title)} · ${variant.price > 0 ? `₹${formatRupees(variant.price)}` : 'Price on request'}${variant.available ? '' : ' · Out of stock'}</option>`).join('')}</select></div>` : ''}
             ${p.type === 'DEVICE LOAN' ? '<div class="price">Assessment & terms on request</div><div class="btn-group"><button class="btn btn-chat" data-loan-assessment><i class="fab fa-whatsapp"></i> Request Loan Assessment</button></div>' : `
-              <div class="price">${p.source === 'catalog' && Number(p.price) <= 0 ? 'Price on request' : `₹${formatRupees(p.price || 0)}`} <small data-price-type="${Number(p.id)}">${esc(p.type || '')}</small></div>
+              <div class="price">${p.priceOnRequest || (p.source === 'catalog' && Number(p.price) <= 0) ? 'Price on request' : `₹${formatRupees(p.price || 0)}`} <small data-price-type="${Number(p.id)}">${esc(p.type || '')}</small></div>
               <div class="btn-group">
                 <button class="btn btn-cart" data-add-to-cart="${Number(p.id)}" data-variant-id="${Number(p.variants?.[0]?.id || 0)}"><i class="fas fa-cart-plus"></i> Add to cart</button>
                 <button class="btn btn-chat" data-chat="${Number(p.id)}"><i class="fab fa-whatsapp"></i> Get Latest Price</button>
@@ -569,7 +573,7 @@
         variantId: variant ? Number(variant.id) : undefined,
         name: `${product.name}${variantTitle}`,
         price,
-        priceOnRequest: product.source === 'catalog' && price <= 0,
+        priceOnRequest: Boolean(product.priceOnRequest) || (product.source === 'catalog' && price <= 0),
         supplierAvailable: variant ? Boolean(variant.available) : product.supplierAvailable,
         selectedVariantTitle: variant?.title || '',
         config: variantTitle ? variant.title : product.config
