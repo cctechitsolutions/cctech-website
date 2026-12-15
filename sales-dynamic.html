@@ -230,7 +230,7 @@
           </select>
         </div>
       </div>
-      <p class="catalog-note">Browse branded laptops, desktops, assembled PCs, workstations, servers and server parts. Supplier prices are indicative listings checked 15 Dec 2026; confirm current price, stock, configuration and compatibility with CCTech before ordering.</p>
+      <p class="catalog-note" id="catalogNote">Browse branded laptops, desktops, assembled PCs, workstations, servers and server parts. Supplier prices are indicative listings checked 15 Dec 2026; confirm current price, stock, configuration and compatibility with CCTech before ordering.</p>
       <p class="supplier-note hidden" id="supplierCatalogNote" role="status"></p>
       <div class="product-grid" id="productGrid"></div>
     </div>
@@ -241,7 +241,7 @@
     <model-viewer id="productModelViewer" camera-controls touch-action="pan-y" shadow-intensity="1" auto-rotate></model-viewer>
   </dialog>
   <script src="database.js?v=10.1"></script>
-  <script src="catalog-expansion.js?v=1.1"></script>
+  <script src="catalog-expansion.js?v=1.2"></script>
   <script src="electronics-catalog.js?v=1.2"></script>
   <script src="computer-catalog.js?v=1.0"></script>
   <script src="workstation-catalog.js?v=1.0"></script>
@@ -409,8 +409,17 @@
       populateBrandFilter();
       populateSubCategoryFilter();
       updateElectronicsCatalogNote(category);
+      updateCatalogNote(category);
       applyFilters();
       window.scrollTo(0, 0);
+    }
+
+    function updateCatalogNote(category) {
+      const note = document.getElementById('catalogNote');
+      if (!note) return;
+      note.textContent = category === 'Laptop Accessories'
+        ? 'Browse laptop batteries, keyboards, screens, speakers, touchpads, webcams, motherboards, display cables, chargers and cooling parts. Photos show representative part types; confirm exact part number, fit and current price for your laptop model.'
+        : 'Browse branded laptops, desktops, assembled PCs, workstations, servers and server parts. Supplier prices are indicative listings checked 15 Dec 2026; confirm current price, stock, configuration and compatibility with CCTech before ordering.';
     }
 
     function showCategories() {
@@ -456,6 +465,40 @@
       if(activeCondition !== 'ALL') filtered = filtered.filter(p => p.condition === activeCondition);
       if(activeBrand !== 'ALL') filtered = filtered.filter(p => p.brand === activeBrand);
       if(activeSubCategory !== 'ALL') filtered = filtered.filter(p => (p.mainCategory === activeCategory ? (p.catalogSubCategory || p.subCategory || p.type) : (p.catalogSubCategory || p.type)) === activeSubCategory);
+
+      if(activeCategory === 'Laptop Accessories') {
+        const accessoryRank = product => {
+          const label = `${product.name || ''} ${product.type || ''} ${product.catalogSubCategory || ''}`.toUpperCase();
+          if(/BATTERY/.test(label)) return 0;
+          if(/KEYBOARD/.test(label)) return 1;
+          if(/DISPLAY|SCREEN|LCD|PANEL/.test(label)) return 2;
+          if(/SPEAKER/.test(label)) return 3;
+          if(/TOUCHPAD|TRACKPAD|PALMREST/.test(label)) return 4;
+          if(/WEBCAM|CAMERA/.test(label)) return 5;
+          if(/MOTHERBOARD/.test(label)) return 6;
+          if(/DC JACK|CHARGING PORT/.test(label)) return 7;
+          if(/DISPLAY CABLE|POWER CABLE|CABLE/.test(label)) return 8;
+          if(/MEMORY|SODIMM|RAM/.test(label)) return 9;
+          if(/WI-?FI|BLUETOOTH|WIRELESS/.test(label)) return 10;
+          if(/CHARGER|ADAPTER|ADAPTOR/.test(label)) return 11;
+          if(/FAN|COOLING/.test(label)) return 13;
+          return 12;
+        };
+        const groups = new Map();
+        filtered.forEach(product => {
+          const rank = accessoryRank(product);
+          if (!groups.has(rank)) groups.set(rank, []);
+          groups.get(rank).push(product);
+        });
+        const ordered = [];
+        while (ordered.length < filtered.length) {
+          [...groups.keys()].sort((a, b) => a - b).forEach(rank => {
+            const next = groups.get(rank).shift();
+            if (next) ordered.push(next);
+          });
+        }
+        filtered = ordered;
+      }
       
       renderProducts(filtered);
     }
