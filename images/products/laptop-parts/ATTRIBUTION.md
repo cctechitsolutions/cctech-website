@@ -22,3 +22,5 @@ Direct PC assembly video: [“A Person Building a PC” by Joshua Malic](https:/
 The catalog also includes two original CCTech vector illustrations: `lcd-panel-only.svg` shows a bare LCD panel (not an exact replacement part), and `body-panel-guide.svg` labels A/B/C/D panels and combined sets. Both are explanatory illustrations, not photographs or fitment guarantees.
 
 `images/catalog/graphics-card-guide.svg` is an original CCTech vector illustration of a desktop graphics card. It is representative artwork and does not depict an exact vendor model.
+
+The component catalog also uses original generated product illustrations (saved in `images/catalog/`): `ram-laptop-sodimm.png`, `ram-desktop-udimm.png`, `m2-ssd-form-factors.png`, `sata-2-5-ssd.png`, `laptop-2-5-hdd.png`, and `desktop-3-5-hdd.png`. They are intentionally unbranded form-factor examples, not photographs of the exact listed retail SKU.

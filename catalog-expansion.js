@@ -13,7 +13,7 @@
     [systems]: 'images/sales/desktops.jpg',
     [workstations]: 'images/sales/workstations.webp',
     [servers]: 'images/sales/servers.jpg',
-    [storage]: 'images/catalog/storage-drive.jpg',
+    [storage]: 'images/categories/storage-memory/storage-upgrade.webp',
     [cctv]: 'images/sales/cctv-security.webp',
     [ups]: 'images/sales/ups-power.jpeg'
   };
@@ -137,8 +137,34 @@
   };
   const addModels = (brand, type, subCategory, image, manufacturerUrl, retailerUrl, models) => {
     models.forEach(([model, config, price]) => {
-      const item = product(componentId++, model, storage, subCategory, brand, price, type, config,
+      let itemType = type;
+      let itemSubCategory = subCategory;
+      let itemImage = typeof image === 'function' ? image(model, config) : image;
+      let itemConfig = config;
+      if (type === 'DESKTOP / LAPTOP MEMORY') {
+        const isLaptopMemory = /SODIMM|LAPTOP MEMORY/i.test(`${model} ${config}`);
+        itemType = isLaptopMemory ? 'LAPTOP RAM (SODIMM)' : 'DESKTOP RAM (UDIMM)';
+        itemSubCategory = isLaptopMemory ? 'Laptop RAM · SODIMM' : 'Desktop RAM · UDIMM';
+        itemImage = isLaptopMemory ? 'images/catalog/ram-laptop-sodimm.png' : 'images/catalog/ram-desktop-udimm.png';
+      }
+      if (type === 'SSD / HDD') {
+        if (/LAPTOP HDD/i.test(model)) {
+          itemType = 'LAPTOP HDD'; itemSubCategory = 'Laptop HDDs · 2.5-inch'; itemImage = 'images/catalog/laptop-2-5-hdd.png';
+        } else if (/DESKTOP HDD|NAS HDD/i.test(model)) {
+          itemType = 'DESKTOP HDD'; itemSubCategory = /NAS HDD/i.test(model) ? 'NAS / Desktop HDDs · 3.5-inch' : 'Desktop HDDs · 3.5-inch'; itemImage = 'images/catalog/desktop-3-5-hdd.png';
+        } else if (/M\.2.*SATA|SATA.*M\.2|2242.*SATA/i.test(`${model} ${config}`)) {
+          itemType = 'M.2 SATA SSD · B+M key'; itemSubCategory = 'M.2 SATA SSDs · B+M key / 2 notches'; itemImage = 'images/catalog/m2-ssd-form-factors.png';
+        } else if (/M\.2|NVME/i.test(`${model} ${config}`)) {
+          itemType = 'M.2 NVMe SSD · M key'; itemSubCategory = 'M.2 NVMe SSDs · M key / 1 notch'; itemImage = 'images/catalog/m2-ssd-form-factors.png';
+        } else if (/2\.5-inch|2\.5 inch|SATA SSD/i.test(`${model} ${config}`)) {
+          itemType = '2.5-inch SATA SSD'; itemSubCategory = '2.5-inch SATA SSDs'; itemImage = 'images/catalog/sata-2-5-ssd.png';
+        }
+      }
+      if (itemType === 'M.2 NVMe SSD · M key' && !/M-key|single notch/i.test(itemConfig)) itemConfig += ' • M-key connector (one notch); verify host key and supported length';
+      if (itemType === 'M.2 SATA SSD · B+M key' && !/B\+M|two notches/i.test(itemConfig)) itemConfig += ' • B+M-key connector (two notches); verify M.2 SATA support';
+      const item = product(componentId++, model, storage, itemSubCategory, brand, price, itemType, itemConfig,
         `Popular ${brand} option. Listed price is an indicative India street-price reference checked 15 Dec 2026; verify live stock, exact SKU, warranty and fit before ordering.`, image);
+      item.image = itemImage;
       item.manufacturerUrl = manufacturerUrl;
       item.retailerUrl = retailerUrl;
       item.modelFamily = model;
@@ -202,13 +228,105 @@
       models: [
         ['Seagate FireCuda 540 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 5.0 x4 • performance gaming drive', 22999],
         ['Seagate FireCuda 530R 1TB NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • high-endurance series', 19999],
-        ['Seagate FireCuda 530 2TB NVMe SSD', '2TB • M.2 2280 • PCIe 4.0 x4 • heatsink options vary', 27999],
-        ['Seagate BarraCuda 2TB Desktop HDD', '2TB • 3.5-inch SATA • 7200 RPM class • desktop storage', 11499],
-        ['Seagate IronWolf 4TB NAS HDD', '4TB • 3.5-inch SATA • NAS workload-rated drive', 19999]
+        ['Seagate FireCuda 530 2TB NVMe SSD', '2TB • M.2 2280 • PCIe 4.0 x4 • M-key (single notch) • heatsink options vary', 27999],
+        ['Seagate FireCuda 530R 2TB NVMe SSD', '2TB • M.2 2280 • PCIe 4.0 x4 • M-key (single notch) • high-endurance', 32999],
+        ['Seagate FireCuda 540 2TB NVMe SSD', '2TB • M.2 2280 • PCIe 5.0 x4 • M-key (single notch) • high-performance', 37999]
+      ]
+    },
+    Transcend: {
+      maker: 'https://transcend-info.com/product/internal-ssd/mts430s',
+      models: [
+        ['Transcend MTS430S 128GB M.2 2242 SATA SSD', '128GB • M.2 2242 • SATA III • B+M key (two notches) • slim notebook upgrade', 4999],
+        ['Transcend MTS430S 256GB M.2 2242 SATA SSD', '256GB • M.2 2242 • SATA III • B+M key (two notches) • slim notebook upgrade', 6999],
+        ['Transcend MTS430S 512GB M.2 2242 SATA SSD', '512GB • M.2 2242 • SATA III • B+M key (two notches) • slim notebook upgrade', 9999],
+        ['Transcend MTS830S 512GB M.2 2280 SATA SSD', '512GB • M.2 2280 • SATA III • B+M key (two notches)', 10999],
+        ['Transcend MTE300S 512GB M.2 2230 NVMe SSD', '512GB • M.2 2230 • PCIe NVMe • M-key (single notch) • compact laptop/handheld', 13999]
       ]
     }
   };
-  Object.entries(ssdModels).forEach(([brand, range]) => addModels(brand, 'SSD / HDD', 'Internal SSDs & Hard Drives', 'images/catalog/storage-drive.jpg', range.maker, priceReferences.storage, range.models));
+  ssdModels.Samsung.models.push(
+    ['Samsung PM9B1 1TB M.2 2230 NVMe SSD', '1TB • M.2 2230 • PCIe NVMe • M-key (single notch) • OEM laptop part; confirm exact part code', 17999],
+    ['Samsung 860 EVO 1TB M.2 SATA SSD', '1TB • M.2 2280 • SATA III • B+M key (two notches) • legacy model; check stock', 14999]
+  );
+  ssdModels.WD.models.push(
+    ['WD Blue SA510 1TB M.2 SATA SSD', '1TB • M.2 2280 • SATA III • B+M key (two notches)', 16999],
+    ['WD PC SN740 1TB M.2 2230 NVMe SSD', '1TB • M.2 2230 • PCIe NVMe • M-key (single notch) • OEM unit; confirm exact SKU', 18999]
+  );
+  ssdModels.Kingston.models.push(
+    ['Kingston NV3 1TB M.2 2230 NVMe SSD', '1TB • M.2 2230 • PCIe 4.0 x4 • M-key (single notch) • laptop/handheld compatible', 17999],
+    ['Kingston A400 480GB M.2 SATA SSD', '480GB • M.2 2280 • SATA III • B+M key (two notches)', 8999]
+  );
+  ssdModels.Crucial.models.push(
+    ['Crucial P310 1TB M.2 2230 NVMe SSD', '1TB • M.2 2230 • PCIe 4.0 x4 • M-key (single notch) • compact laptop/handheld', 21999],
+    ['Crucial MX500 1TB M.2 SATA SSD', '1TB • M.2 2280 • SATA III • B+M key (two notches) • legacy model; check stock', 15999]
+  );
+  ssdModels.ADATA.models.push(
+    ['ADATA XPG GAMMIX S70 Blade 1TB M.2 2280 NVMe SSD', '1TB • M.2 2280 • PCIe 4.0 x4 • M-key (single notch)', 17299],
+    ['ADATA Ultimate SU800 512GB M.2 SATA SSD', '512GB • M.2 2280 • SATA III • B+M key (two notches)', 10999]
+  );
+  Object.entries(ssdModels).forEach(([brand, range]) => addModels(brand, 'SSD / HDD', 'Internal SSDs & Hard Drives', (model, config) => {
+    if (/M\.2|NVME/i.test(`${model} ${config}`)) return 'images/catalog/m2-ssd-form-factors.png';
+    if (/2\.5-inch|2\.5 inch|SATA SSD/i.test(`${model} ${config}`)) return 'images/catalog/sata-2-5-ssd.png';
+    return 'images/categories/storage-memory/storage-upgrade.webp';
+  }, range.maker, priceReferences.storage, range.models));
+
+  const hardDriveBrands = {
+    WD: {
+      maker: 'https://www.westerndigital.com/products/internal-drives',
+      laptop: [
+        ['WD Blue 500GB Laptop HDD', '500GB • 2.5-inch SATA • 5400 RPM class • laptop drive • check 7/9.5mm bay height', 6999],
+        ['WD Blue 1TB Laptop HDD', '1TB • 2.5-inch SATA • 5400 RPM class • laptop drive • check bay height', 8999],
+        ['WD Blue 2TB Laptop HDD', '2TB • 2.5-inch SATA • 5400 RPM class • laptop drive • check 7/9.5mm bay height', 13999],
+        ['WD Black 1TB Laptop HDD', '1TB • 2.5-inch SATA • 7200 RPM class • performance notebook drive', 11999],
+        ['WD Black 2TB Laptop HDD', '2TB • 2.5-inch SATA • 5400 RPM class • performance notebook drive', 16999]
+      ],
+      desktop: [
+        ['WD Blue 2TB Desktop HDD', '2TB • 3.5-inch SATA • 7200 RPM • 256MB cache class', 13399],
+        ['WD Blue 4TB Desktop HDD', '4TB • 3.5-inch SATA • 5400 RPM class • desktop bulk storage', 17999],
+        ['WD Black 4TB Desktop HDD', '4TB • 3.5-inch SATA • 7200 RPM class • performance desktop drive', 25999],
+        ['WD Black 6TB Desktop HDD', '6TB • 3.5-inch SATA • 7200 RPM class • performance desktop drive', 32999],
+        ['WD Red Plus 4TB NAS / Desktop HDD', '4TB • 3.5-inch SATA • CMR • NAS/desktop multi-drive use', 21999]
+      ]
+    },
+    Seagate: {
+      maker: 'https://www.seagate.com/products/hard-drives/barracuda-hard-drive/',
+      laptop: [
+        ['Seagate BarraCuda 500GB Laptop HDD', '500GB • 2.5-inch SATA • 5400 RPM class • laptop bay height must match', 6999],
+        ['Seagate BarraCuda 1TB Laptop HDD', '1TB • 2.5-inch SATA • 5400 RPM class • 7mm/9.5mm variants; verify SKU', 8999],
+        ['Seagate BarraCuda 2TB Laptop HDD', '2TB • 2.5-inch SATA • 5400 RPM class • verify drive thickness and bay fit', 13999],
+        ['Seagate BarraCuda 1TB 2.5-inch Laptop HDD', '1TB • 2.5-inch SATA • 7200 RPM performance variant • confirm exact model', 10999],
+        ['Seagate FireCuda 2TB Laptop HDD SSHD', '2TB • 2.5-inch SATA • hybrid SSHD • legacy model; availability varies', 17999]
+      ],
+      desktop: [
+        ['Seagate BarraCuda 2TB Desktop HDD', '2TB • 3.5-inch SATA • 7200 RPM class • desktop drive', 11499],
+        ['Seagate BarraCuda 4TB Desktop HDD', '4TB • 3.5-inch SATA • 5400 RPM class • desktop bulk storage', 15999],
+        ['Seagate BarraCuda 6TB Desktop HDD', '6TB • 3.5-inch SATA • 5400 RPM class • desktop bulk storage', 20999],
+        ['Seagate IronWolf 4TB NAS / Desktop HDD', '4TB • 3.5-inch SATA • NAS workload-rated • CMR', 19999],
+        ['Seagate IronWolf 6TB NAS / Desktop HDD', '6TB • 3.5-inch SATA • NAS workload-rated • CMR', 26999]
+      ]
+    },
+    Toshiba: {
+      maker: 'https://www.toshiba-storage.com/products/toshiba-internal-hard-drives/',
+      laptop: [
+        ['Toshiba L200 500GB Laptop HDD', '500GB • 2.5-inch SATA • 5400 RPM • notebook storage', 6999],
+        ['Toshiba L200 1TB Laptop HDD', '1TB • 2.5-inch SATA • 5400 RPM • 7mm notebook drive', 8999],
+        ['Toshiba L200 2TB Laptop HDD', '2TB • 2.5-inch SATA • 5400 RPM • verify 9.5mm bay clearance', 13999],
+        ['Toshiba MQ01ABD050 500GB Laptop HDD', '500GB • 2.5-inch SATA • 5400 RPM • legacy replacement; confirm part number', 6999],
+        ['Toshiba MQ04ABF100 1TB Laptop HDD', '1TB • 2.5-inch SATA • 5400 RPM • compact notebook replacement', 8999]
+      ],
+      desktop: [
+        ['Toshiba P300 2TB Desktop HDD', '2TB • 3.5-inch SATA • 7200 RPM • desktop drive', 12999],
+        ['Toshiba P300 4TB Desktop HDD', '4TB • 3.5-inch SATA • 5400 RPM class • desktop storage', 16999],
+        ['Toshiba P300 6TB Desktop HDD', '6TB • 3.5-inch SATA • desktop bulk storage • verify exact revision', 22999],
+        ['Toshiba N300 4TB NAS / Desktop HDD', '4TB • 3.5-inch SATA • NAS-rated 24/7 workload', 20999],
+        ['Toshiba X300 4TB Performance Desktop HDD', '4TB • 3.5-inch SATA • 7200 RPM class • performance desktop drive', 23999]
+      ]
+    }
+  };
+  Object.entries(hardDriveBrands).forEach(([brand, range]) => {
+    addModels(brand, 'SSD / HDD', 'Laptop HDDs · 2.5-inch', 'images/catalog/laptop-2-5-hdd.png', range.maker, priceReferences.storage, range.laptop);
+    addModels(brand, 'SSD / HDD', 'Desktop HDDs · 3.5-inch', 'images/catalog/desktop-3-5-hdd.png', range.maker, priceReferences.storage, range.desktop);
+  });
 
   const memoryModels = {
     Kingston: {
@@ -217,28 +335,28 @@
         ['Kingston FURY Beast RGB 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • CL30 • desktop UDIMM', 19690],
         ['Kingston FURY Beast 32GB DDR5-5600', '32GB • 1×32GB • DDR5-5600 • CL36 • desktop UDIMM', 54450],
         ['Kingston FURY Beast 32GB DDR5-6000 Kit', '32GB • 2×16GB • DDR5-6000 • dual-channel kit', 56450],
-        ['Kingston FURY Renegade RGB 32GB DDR5-7200', '32GB • 2×16GB • DDR5-7200 • CL38 • XMP/EXPO board support required', 63999],
-        ['Kingston FURY Beast 16GB DDR4-3200', '16GB • 1×16GB • DDR4-3200 • desktop UDIMM', 11999]
+        ['Kingston FURY Impact 16GB DDR5-5600 Laptop SODIMM', '16GB • 1×16GB • DDR5-5600 • 262-pin laptop SODIMM • verify system maximum', 26999],
+        ['Kingston FURY Impact 16GB DDR4-3200 Laptop SODIMM', '16GB • 1×16GB • DDR4-3200 • 260-pin laptop SODIMM • verify system maximum', 15999]
       ]
     },
     Corsair: {
       maker: 'https://www.corsair.com/us/en/c/memory',
       models: [
-        ['Corsair Vengeance 16GB DDR5-5200', '16GB • 1×16GB • DDR5-5200 • CL40 • desktop UDIMM', 24000],
-        ['Corsair Vengeance 32GB DDR5-5200', '32GB • 1×32GB • DDR5-5200 • CL40 • desktop UDIMM', 47700],
+        ['Corsair Vengeance 16GB DDR5-5200 Laptop SODIMM', '16GB • 1×16GB • DDR5-5200 • 262-pin laptop SODIMM', 24999],
+        ['Corsair Vengeance 32GB DDR5-5200 Laptop SODIMM Kit', '32GB • 2×16GB • DDR5-5200 • dual-channel laptop SODIMM kit', 48999],
         ['Corsair Vengeance 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • CL36 • desktop UDIMM', 25490],
         ['Corsair Vengeance 32GB DDR5-6000 Kit', '32GB • 2×16GB • DDR5-6000 • CL36 • dual-channel', 56450],
-        ['Corsair Vengeance LPX 16GB DDR4-3200', '16GB • 1×16GB • DDR4-3200 • CL16 • desktop UDIMM', 11499]
+        ['Corsair Vengeance 16GB DDR4-3200 Laptop SODIMM', '16GB • 1×16GB • DDR4-3200 • 260-pin laptop SODIMM', 12999]
       ]
     },
     'G.Skill': {
       maker: 'https://www.gskill.com/products/1/165/Desktop-Memory',
       models: [
-        ['G.Skill Ripjaws V 16GB DDR4-3200', '16GB • 1×16GB • DDR4-3200 • CL16 • desktop UDIMM', 11499],
-        ['G.Skill Ripjaws S5 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • CL36 • low-profile UDIMM', 27450],
+        ['G.Skill Ripjaws V 16GB DDR4-3200 Desktop UDIMM', '16GB • 1×16GB • DDR4-3200 • CL16 • 288-pin desktop UDIMM', 11499],
+        ['G.Skill Ripjaws S5 16GB DDR5-6000 Desktop UDIMM', '16GB • 1×16GB • DDR5-6000 • CL36 • 288-pin desktop UDIMM', 27450],
         ['G.Skill Ripjaws S5 32GB DDR5-5200', '32GB • 1×32GB • DDR5-5200 • CL40 • desktop UDIMM', 47400],
         ['G.Skill Ripjaws S5 32GB DDR5-6000', '32GB • 1×32GB • DDR5-6000 • CL36 • desktop UDIMM', 49700],
-        ['G.Skill Flare X5 32GB DDR5-6000 Kit', '32GB • 2×16GB • DDR5-6000 • AMD EXPO profile', 55800]
+        ['G.Skill Ripjaws DDR5-5600 16GB Laptop SODIMM', '16GB • 1×16GB • DDR5-5600 • 262-pin laptop SODIMM', 27999]
       ]
     },
     ADATA: {
@@ -247,8 +365,8 @@
         ['ADATA XPG Lancer Blade 16GB DDR5-5600', '16GB • 1×16GB • DDR5-5600 • desktop UDIMM', 24488],
         ['ADATA XPG Lancer Blade RGB 32GB DDR5-6000', '32GB • 1×32GB • DDR5-6000 • CL30 • RGB UDIMM', 62000],
         ['ADATA XPG Lancer RGB 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • RGB desktop UDIMM', 28500],
-        ['ADATA Premier 16GB DDR4-3200', '16GB • 1×16GB • DDR4-3200 • desktop UDIMM', 10699],
-        ['ADATA Premier 8GB DDR4-3200', '8GB • 1×8GB • DDR4-3200 • desktop UDIMM', 4999]
+        ['ADATA Premier 16GB DDR4-3200 Desktop UDIMM', '16GB • 1×16GB • DDR4-3200 • 288-pin desktop UDIMM', 10699],
+        ['ADATA Premier 8GB DDR4-3200 Laptop SODIMM', '8GB • 1×8GB • DDR4-3200 • 260-pin laptop SODIMM', 5999]
       ]
     },
     Crucial: {
@@ -267,12 +385,22 @@
         ['TeamGroup T-Force Vulcan 16GB DDR5-6000', '16GB • 1×16GB • DDR5-6000 • desktop UDIMM', 23800],
         ['TeamGroup T-Force Vulcan 32GB DDR5-6000 Kit', '32GB • 2×16GB • DDR5-6000 • dual-channel kit', 52999],
         ['TeamGroup T-Force Delta RGB 32GB DDR5-6000', '32GB • 2×16GB • DDR5-6000 • RGB • XMP/EXPO profiles', 58999],
-        ['TeamGroup T-Create Expert 32GB DDR5-6000', '32GB • 2×16GB • DDR5-6000 • creator workstation kit', 55999],
-        ['TeamGroup Elite 16GB DDR4-3200', '16GB • 1×16GB • DDR4-3200 • desktop UDIMM', 10999]
+        ['TeamGroup T-Create Expert 32GB DDR5-6000 Laptop SODIMM Kit', '32GB • 2×16GB • DDR5-6000 • laptop SODIMM kit • match supported speed', 59999],
+        ['TeamGroup Elite 16GB DDR4-3200 Laptop SODIMM', '16GB • 1×16GB • DDR4-3200 • 260-pin laptop SODIMM', 11999]
+      ]
+    },
+    Samsung: {
+      maker: 'https://semiconductor.samsung.com/dram/module/',
+      models: [
+        ['Samsung 16GB DDR5-5600 Laptop SODIMM M425R2GA3BB0-CWM', '16GB • DDR5-5600 • CL46 • 262-pin laptop SODIMM • model M425R2GA3BB0-CWM', 22999],
+        ['Samsung 32GB DDR5-5600 Laptop SODIMM', '32GB • DDR5-5600 • 262-pin laptop SODIMM • verify rank and device capacity', 44999],
+        ['Samsung 16GB DDR4-3200 Laptop SODIMM M471A2K43EB1-CWE', '16GB • DDR4-3200 • CL22 • 260-pin laptop SODIMM • model M471A2K43EB1-CWE', 16999],
+        ['Samsung 16GB DDR5-4800 Desktop UDIMM M323R2GA3BB0-CQK', '16GB • DDR5-4800 • CL40 • 288-pin desktop UDIMM • model M323R2GA3BB0-CQK', 25999],
+        ['Samsung 32GB DDR5-5600 Desktop UDIMM', '32GB • DDR5-5600 • 288-pin desktop UDIMM • verify motherboard QVL and supported speed', 49999]
       ]
     }
   };
-  Object.entries(memoryModels).forEach(([brand, range]) => addModels(brand, 'DESKTOP / LAPTOP MEMORY', 'Laptop & Desktop Memory', 'images/catalog/memory-module.jpg', range.maker, priceReferences.memory, range.models));
+  Object.entries(memoryModels).forEach(([brand, range]) => addModels(brand, 'DESKTOP / LAPTOP MEMORY', 'Laptop & Desktop Memory', 'images/catalog/ram-desktop-udimm.png', range.maker, priceReferences.memory, range.models));
 
   const gpuPrices = {
     nvidia: [44999, 54999, 105999, 107999, 155000],
@@ -493,5 +621,5 @@
     description: 'Request an assessment using an eligible laptop, computer, server, phone, tablet or other accepted device as collateral'
   });
   CCData.services = CCData.services.filter(service => service.id !== 7);
-  CCData.version = '13.0';
+  CCData.version = '14.0';
 })();

@@ -1,6 +1,6 @@
 # Storage, memory and graphics card catalog references
 
-Reviewed 15 December 2026. The catalog now has five model/configuration listings per included brand: 30 storage devices, 30 memory modules/kits and 50 desktop graphics cards. Listings use indicative retail prices in INR, not live checkout pricing. Confirm stock, exact SKU, warranty and compatibility with CCTech before ordering.
+Reviewed 15 December 2026. The catalog has 160 pictured listings: five RAM configurations for each of seven brands, five or more SSD models for each of seven brands (including key/notch and size-specific options), five GPU models for each of ten board-partner brands, plus five laptop and five desktop HDD configurations for each of WD, Seagate and Toshiba. Laptop SODIMM and desktop UDIMM RAM are separate filters. SSDs include NVMe M.2 (M-key, one notch), SATA M.2 (B+M, two notches), M.2 lengths 2230/2242/2280, and 2.5-inch SATA. HDDs have separate 2.5-inch laptop and 3.5-inch desktop/NAS filters. Prices are indicative India retail references, not live checkout pricing. Confirm stock, exact SKU, warranty and compatibility with CCTech before ordering.
 
 ## Official product/specification references
 
@@ -12,6 +12,9 @@ Reviewed 15 December 2026. The catalog now has five model/configuration listings
 - [Crucial SSDs](https://www.crucial.com/ssd) — compare PCIe generation, capacity, form factor and heat-sink fit.
 - [ADATA XPG GAMMIX S60](https://www.adata.com/us/xpg/solid-state-drive-gammix-s60).
 - [Seagate PC gaming drives](https://www.seagate.com/products/gaming-drives/pc-gaming/) and [BarraCuda desktop drives](https://www.seagate.com/products/hard-drives/barracuda-hard-drive/).
+- [Transcend MTS430S M.2 SATA](https://transcend-info.com/product/internal-ssd/mts430s) provides compact 2242/2280 B+M-key notebook options.
+- Kingston documents NV3 capacities in [M.2 2230 and 2280](https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd), and Crucial's [P310 2230 product sheet](https://www.crucial.com/content/dam/crucial/ssd-products/p310/2230/flyers/b2c/crucial-P310-2230-b2c-product-flyer-en_combination.pdf) confirms a compact PCIe/NVMe laptop option.
+- [Kingston's SSD FAQ](https://www.kingston.com/en/ssd/ssd-faq) explains that B+M-key modules can use SATA and/or PCIe depending on the drive and host; the key notch alone does not determine the supported protocol. Samsung's [M.2 installation guide](https://download.semiconductor.samsung.com/resources/software-resources/Samsung_SSD_Installation_Guide_10140207119409.pdf#page=15) illustrates the common SATA B+M and NVMe M-key arrangements.
 
 ### Memory
 
@@ -21,6 +24,7 @@ Reviewed 15 December 2026. The catalog now has five model/configuration listings
 - [ADATA XPG DRAM modules](https://www.xpg.com/us/xpg/DRAM-modules).
 - [Crucial memory](https://www.crucial.com/memory).
 - [TeamGroup desktop memory](https://www.teamgroupinc.com/en/product/desktop-memory/).
+- [Samsung DRAM modules](https://semiconductor.samsung.com/dram/module/) (includes laptop SODIMM and desktop UDIMM modules).
 
 ### Graphics cards
 
@@ -33,6 +37,6 @@ The model/configuration price estimates were cross-checked against current India
 
 ## Compatibility and photos
 
-RAM listings identify capacity, DDR generation, speed, module/kit size and (where known) laptop SODIMM versus desktop UDIMM. Match motherboard/laptop supported generation, capacity, form factor and memory profile before purchase. SSD listings identify interface and size; verify M.2 length, SATA/NVMe protocol, PCIe generation, thermals and laptop clearance. GPU listings identify GPU family, VRAM and a general PSU class; verify the exact card's dimensions, connectors, PSU requirements, case clearance and display outputs.
+RAM listings are divided into separate laptop SODIMM and desktop UDIMM filters, with capacity, DDR generation, speed and kit size. Match the device's supported generation, capacity and memory profile before purchase. NVMe modules are identified as M-key/one-notch and SATA M.2 modules as B+M/two-notch; keying alone does not prove the host supports that drive protocol. M.2 size is shown in the 22-by-length format, such as 2230/2242/2280. Laptop HDDs are separately shown as 2.5-inch SATA and desktop HDDs as 3.5-inch SATA. Verify protocol, length, thickness, mounting and bay clearance against the actual device. GPU listings identify GPU family, VRAM and a general PSU class; verify the exact card's dimensions, connectors, PSU requirements, case clearance and display outputs.
 
-SSD and RAM cards use representative product-family images. `images/catalog/graphics-card-guide.svg` is an original CCTech illustration, not a photograph of an exact partner card. Manufacturer links on cards take the customer to the official family/catalog page; retailer links open the corresponding Indian category price comparison.
+The following original product illustrations are form-factor-specific catalog visuals: `ram-laptop-sodimm.png`, `ram-desktop-udimm.png`, `m2-ssd-form-factors.png`, `sata-2-5-ssd.png`, `laptop-2-5-hdd.png`, and `desktop-3-5-hdd.png`. They show the part type and size class, not an exact OEM or brand SKU. `graphics-card-guide.svg` is likewise a representative component illustration. Manufacturer links on cards take the customer to official product-family information; retailer links open Indian category price comparisons.
