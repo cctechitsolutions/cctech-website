@@ -137,10 +137,107 @@
   CCData.products.forEach(item => {
     if (existingComputerSubcategories[item.id]) item.catalogSubCategory = existingComputerSubcategories[item.id];
   });
+  const partImages = {
+    fan: 'images/catalog/vikash-laptop-accessory.jpg',
+    battery: 'images/products/laptop-parts/battery.jpg',
+    keyboard: 'images/products/laptop-parts/keyboard.jpg',
+    speakers: 'images/products/laptop-parts/speakers.jpg',
+    touchpad: 'images/products/laptop-parts/touchpad.jpg',
+    webcam: 'images/products/laptop-parts/webcam-module.jpg',
+    dcJack: 'images/products/laptop-parts/dc-jack.jpg',
+    display: 'images/products/laptop-parts/display-assembly.jpg',
+    motherboard: 'images/products/laptop-parts/motherboard.jpg',
+    memory: 'images/products/laptop-parts/memory.jpg',
+    displayCable: 'images/products/laptop-parts/display-cable.jpg',
+    charger: 'images/products/laptop-parts/charger.jpg',
+    wifi: 'images/products/laptop-parts/wifi-card.jpg',
+    miscellaneous: 'images/products/laptop-parts/motherboard.jpg'
+  };
+  const partImageByType = {
+    'PROCESSOR FAN': partImages.fan,
+    'COOLING ASSEMBLY': partImages.fan,
+    'INTERNAL BATTERY': partImages.battery,
+    'EXTERNAL BATTERY': partImages.battery,
+    'BATTERY': partImages.battery,
+    'INTERNAL KEYBOARD': partImages.keyboard,
+    'EXTERNAL KEYBOARD': partImages.keyboard,
+    'INTERNAL SPEAKERS': partImages.speakers,
+    'SPEAKERS': partImages.speakers,
+    'TOUCHPAD': partImages.touchpad,
+    'INTERNAL WEBCAM': partImages.webcam,
+    'EXTERNAL WEBCAM': partImages.webcam,
+    'WEBCAM': partImages.webcam,
+    'DC JACK': partImages.dcJack,
+    '14-INCH DISPLAY': partImages.display,
+    '15.6-INCH DISPLAY': partImages.display,
+    '15.6-INCH GAMING DISPLAY': partImages.display,
+    'DISPLAY UNIT': partImages.display,
+    'MOTHERBOARD': partImages.motherboard,
+    '30-PIN DISPLAY CABLE': partImages.displayCable,
+    '40-PIN DISPLAY CABLE': partImages.displayCable,
+    'DISPLAY CABLE': partImages.displayCable,
+    'DDR4 SODIMM': partImages.memory,
+    'DDR5 SODIMM': partImages.memory,
+    'MEMORY': partImages.memory,
+    'RAM': partImages.memory,
+    'SODIMM': partImages.memory,
+    'OTHER PARTS': partImages.miscellaneous,
+    'ADAPTER / CHARGER': partImages.charger,
+    'ADAPTOR / CHARGER': partImages.charger,
+    'INTERNAL WI-FI / BLUETOOTH': partImages.wifi,
+    'WI-FI / BLUETOOTH': partImages.wifi,
+    'OTHER PARTS': partImages.miscellaneous,
+    'INTERNAL WI-FI / BLUETOOTH': partImages.wifi,
+    'INTERNAL BATTERY': partImages.battery,
+    'BATTERY': partImages.battery,
+    'KEYBOARDS': partImages.keyboard,
+    'PANEL': partImages.display,
+    'DISPLAY UNITS': partImages.display,
+    'MOTHERBOARDS': partImages.motherboard,
+    'POWER CABLES': partImages.displayCable,
+    'WEBCAM': partImages.webcam,
+    'SPEAKERS': partImages.speakers,
+    'COOLING ASSEMBLY': partImages.fan,
+    'PROCESSOR FAN': partImages.fan,
+    'ADAPTORS / CHARGERS': partImages.charger,
+    'BATTERIES': partImages.battery,
+    'TOUCHPADS': partImages.touchpad,
+    'WEBCAMS': partImages.webcam,
+    'DC JACKS & CHARGING PORTS': partImages.dcJack,
+    'DISPLAY SCREENS': partImages.display,
+    'DISPLAY CABLES': partImages.displayCable,
+    'MOTHERBOARDS': partImages.motherboard,
+    'POWER CABLES': partImages.displayCable,
+    'INTERNAL WI-FI / BLUETOOTH': partImages.wifi,
+    'OTHER LAPTOP PARTS': partImages.motherboard,
+    'LAPTOP PARTS SERVICE PACK': partImages.motherboard,
+    'LAPTOP CABLES AND CONNECTORS SERVICE PACK': partImages.displayCable,
+    'TOUCHPAD / TRACKPAD': partImages.touchpad,
+    'PALMREST': partImages.touchpad,
+    'OTHER LAPTOP PARTS': partImages.miscellaneous
+  };
+  CCData.products.filter(item => item.mainCategory === accessories).forEach(item => {
+    const label = `${item.name} ${item.catalogSubCategory || ''}`.toUpperCase();
+    const namedPartImage = /FAN|COOLING/.test(label) ? partImages.fan
+      : /BATTERY/.test(label) ? partImages.battery
+      : /TOUCHPAD|TRACKPAD|PALMREST/.test(label) ? partImages.touchpad
+      : /KEYBOARD/.test(label) ? partImages.keyboard
+      : /SPEAKER/.test(label) ? partImages.speakers
+      : /WEBCAM|CAMERA/.test(label) ? partImages.webcam
+      : /DC JACK|CHARGING PORT/.test(label) ? partImages.dcJack
+      : /DISPLAY CABLE|POWER CABLE/.test(label) ? partImages.displayCable
+      : /DISPLAY|PANEL|LCD|SCREEN/.test(label) ? partImages.display
+      : /MOTHERBOARD/.test(label) ? partImages.motherboard
+      : /SODIMM|MEMORY|\bRAM\b/.test(label) ? partImages.memory
+      : /CHARGER|ADAPTER|ADAPTOR/.test(label) ? partImages.charger
+      : /WI-?FI|BLUETOOTH|WIRELESS/.test(label) ? partImages.wifi
+      : null;
+    item.image = namedPartImage || partImageByType[item.type] || partImageByType[String(item.catalogSubCategory || '').toUpperCase()] || partImages.miscellaneous;
+  });
   CCData.categories.push({
     id: 9, name: 'Device-backed Loan', image: 'images/categories/laptops-desktops/laptop.jpg',
     description: 'Request an assessment using an eligible laptop, computer, server, phone, tablet or other accepted device as collateral'
   });
   CCData.services = CCData.services.filter(service => service.id !== 7);
-  CCData.version = '11.0';
+  CCData.version = '12.0';
 })();
