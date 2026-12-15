@@ -200,8 +200,7 @@ const CCData = {
     { id: 3, name: "CCTV Installation", category: "Security Solutions", price: 3499, image: "images/services/cctv-installation/cctv-installation.webp", desc: "Site survey, camera installation, cabling and setup for homes, offices, shops and warehouses." },
     { id: 4, name: "Network & Wi-Fi Setup", category: "Networking", price: 1999, image: "images/services/network-wifi/server-room.webp", desc: "Office Wi-Fi configuration, DNS setup, router installation and network troubleshooting for stable connectivity." },
     { id: 5, name: "Antivirus & Performance Tune-Up", category: "Maintenance", price: 1299, image: "images/services/maintenance/performance-maintenance.webp", desc: "Improve speed, remove junk files, install protection tools and boost everyday computer performance." },
-    { id: 6, name: "Embedded Boards & Electronics Service", category: "Embedded Systems", price: 2499, image: "images/services/embedded-electronics/raspberry-pi.webp", desc: "Fixing, testing and support for embedded boards, sensors, development devices and electronics prototypes." },
-    { id: 7, name: "Device-backed IT Loan Assessment", category: "Device-backed Loan", price: 0, image: "images/categories/laptops-desktops/laptop.jpg", desc: "Request an assessment for a loan secured against an eligible laptop, desktop, workstation, server or phone. Loan amount, interest, repayment period, fees, device custody and release terms are explained for your review before you decide. Subject to ownership verification, device inspection and agreed written terms." }
+    { id: 6, name: "Embedded Boards & Electronics Service", category: "Embedded Systems", price: 2499, image: "images/services/embedded-electronics/raspberry-pi.webp", desc: "Fixing, testing and support for embedded boards, sensors, development devices and electronics prototypes." }
   ]
 };
 
