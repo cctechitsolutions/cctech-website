@@ -2,7 +2,7 @@
 
 The laptop and desktop additions are manufacturer model families and India store listings checked on 15 December 2026. Listed prices are snapshots; they can change with configuration, stock, promotions, or checkout. A zero price is intentionally displayed as “Price on request.”
 
-Product image URLs in `computer-catalog.js` point to manufacturer-hosted product assets for HP, ASUS, Lenovo, and Acer. Dell uses a neutral CCTech placeholder until a suitable current Dell India packshot is available. All products link to an official manufacturer product or catalog page where available.
+Product image URLs in `computer-catalog.js` point to manufacturer-hosted product assets. Dell images and model pages are from Dell Store India, the official Dell online store. Each listed product has its own image URL; Lenovo's desktop list uses distinct angles for the IdeaCentre tower variants and model-specific photos for ThinkCentre systems. Prices are listing snapshots and should be reconfirmed before sale.
 
 ## Official brand catalogs
 
@@ -14,4 +14,5 @@ Product image URLs in `computer-catalog.js` point to manufacturer-hosted product
 - Lenovo desktops: https://www.lenovo.com/in/en/c/desktops/
 - Acer laptops: https://store.acer.com/en-in/laptops
 - Acer desktops: https://store.acer.com/en-in/desktops
-- Dell India computers: https://www.dell.com/en-in/shop/computer-pcs
+- Dell Store India laptops: https://www.dellstore.com/computer-accessories/laptops.html
+- Dell Store India desktops: https://www.dellstore.com/computer-accessories/desktops/dell-pro-desktops-all-in-one-pcs.html
