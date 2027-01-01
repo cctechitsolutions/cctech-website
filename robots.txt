@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /cctech-website/workspace/
+
+Sitemap: https://cctechitsolutions.github.io/cctech-website/sitemap.xml
