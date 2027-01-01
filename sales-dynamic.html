@@ -180,6 +180,7 @@
     @media(max-width:1120px){.header-wrap.nav{gap:13px}.navlinks{gap:7px;font-size:.78rem}.nav-cta{padding:10px 11px;font-size:.77rem}}
     @media(max-width:860px){.topline-right{display:none}.header-wrap.nav{height:66px;flex-direction:row;text-align:left}.menu{display:block}.nav-cta{display:none}.navlinks{display:none;position:absolute;top:65px;left:0;right:0;padding:16px 20px 20px;background:#0b1723;border-bottom:1px solid #ffffff20;flex-direction:column;align-items:stretch;gap:6px;font-size:.9rem}.navlinks.open{display:flex}.navlinks a{padding:9px}.hero{min-height:0;padding:38px 18px}.hero h1{font-size:clamp(2rem,8vw,3rem)}.topline .header-wrap{justify-content:center}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .pc-builder-callout{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 22px;padding:16px 18px;border:1px solid #52e2c044;border-radius:14px;background:linear-gradient(120deg,#10322e,#101e2a 68%,#122839)}.pc-builder-callout-copy{display:flex;align-items:center;gap:13px}.pc-builder-callout-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:12px;background:#52e2c01b;color:#52e2c0;font-size:1.1rem}.pc-builder-callout strong{display:block;color:#f0f5f7;font:600 1rem 'Space Grotesk',sans-serif}.pc-builder-callout p{margin:4px 0 0;color:#aebdc6;font-size:.78rem}.pc-builder-callout>a{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 13px;border-radius:9px;background:#52e2c0;color:#07151c;text-decoration:none;font-size:.78rem;font-weight:700;white-space:nowrap}.pc-builder-callout>a:hover{filter:brightness(1.08)}@media(max-width:650px){.pc-builder-callout{align-items:flex-start;flex-direction:column}.pc-builder-callout>a{width:100%}}
   </style>
   <link rel="stylesheet" href="site-ui.css?v=1.2">
 </head>
@@ -195,6 +196,7 @@
       <input id="catalogSearch" type="search" placeholder="Search all products by name, brand, model or category" aria-label="Search all products" autocomplete="off">
       <button type="button" id="clearCatalogSearch" aria-label="Clear product search">Clear</button>
     </form>
+    <aside class="pc-builder-callout" aria-label="Custom PC configuration"><div class="pc-builder-callout-copy"><span class="pc-builder-callout-icon"><i class="fa-solid fa-cubes-stacked" aria-hidden="true"></i></span><div><strong>Plan a custom PC around your work.</strong><p>Choose a use case, compare compatible parts and get an indicative build estimate.</p></div></div><a href="custom-pc-builder.html">Open PC builder <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></aside>
     
     <!-- Category View -->
     <div id="categoryView">
