@@ -58,7 +58,8 @@
     custom: { label: 'Custom configuration' }
   };
   const labels = { cpu: 'Processor', board: 'Motherboard', gpu: 'Graphics', ram: 'Memory', storage: 'Storage', psu: 'Power supply', pcCase: 'Case', cooler: 'CPU cooling' };
-  const controls = Object.fromEntries(Object.keys(labels).map(key => [key, document.getElementById(`${key}Select`)]));
+  const controlIds = { cpu: 'cpuSelect', board: 'boardSelect', gpu: 'gpuSelect', ram: 'ramSelect', storage: 'storageSelect', psu: 'psuSelect', pcCase: 'caseSelect', cooler: 'coolerSelect' };
+  const controls = Object.fromEntries(Object.entries(controlIds).map(([key, id]) => [key, document.getElementById(id)]));
   const assembly = 2500;
   let preset = 'gaming';
   let yaw = -20;
